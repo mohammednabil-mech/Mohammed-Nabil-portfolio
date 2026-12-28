@@ -119,7 +119,7 @@ moreBtn?.addEventListener('click', () => {
   const open = moreList.hidden;
   moreList.hidden = !open;
   moreBtn.setAttribute('aria-expanded', String(open));
-  moreBtn.textContent = open ? 'Show fewer projects' : 'Show 7 more projects';
+  moreBtn.textContent = open ? 'Show fewer projects' : 'Show 8 more projects';
   if (!open) moreBtn.scrollIntoView({ block: 'center' });
 });
 
