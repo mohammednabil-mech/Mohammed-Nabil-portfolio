@@ -1,0 +1,465 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot Futsal: results explorer GUI</title><style>
+body{margin:0;padding:24px;background:#0f1115;color:#e8e6e3;font:15px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto}
+h1{font-size:22px;border-left:5px solid #f2701d;padding-left:12px}h2{font:600 15px ui-monospace,monospace;margin-top:28px}a{color:#f2701d;margin-left:14px}
+pre{background:#171a20;border:1px solid #2a2e36;padding:16px;overflow:auto;font:12.5px/1.55 ui-monospace,Consolas,monospace;tab-size:4}</style></head>
+<body><main><h1>Robot Futsal: results explorer GUI</h1><p>A MATLAB app with an HTML control panel. Keep both files beside the study script, run the study first, then run <code>futsal_gui</code>. Needs MATLAB R2021a or newer.</p><h2>futsal_gui.m <a download="futsal_gui.m" href="data:text/plain;base64,ZnVuY3Rpb24gZnV0c2FsX2d1aShvdXREaXIpCiVGVVRTQUxfR1VJICBFeHBsb3JlciBmb3IgdGhlIHJlc3VsdHMgb2YgZnV0c2FsX3N0dWR5X3BhcnQxLgolCiUgICBmdXRzYWxfZ3VpICAgICAgICAgICAgICAgICB1c2VzIHRoZSBmb2xkZXIgJ2Z1dHNhbF9yZXN1bHRzJyAocmVsYXRpdmUgdG8gdGhlCiUgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBjdXJyZW50IGZvbGRlciwgYXMgZnV0c2FsX3N0dWR5X3BhcnQxIGRvZXMpCiUgICBmdXRzYWxfZ3VpKCdteV9yZXN1bHRzJykgICB1c2VzIGFub3RoZXIgcmVzdWx0cyBmb2xkZXIKJQolICAgTGVmdDogSFRNTCBjb250cm9sIHBhbmVsIChmdXRzYWxfZ3VpLmh0bWwsIG11c3Qgc2l0IG5leHQgdG8gdGhpcyBmaWxlKS4KJSAgIFJpZ2h0OiBmb3VyIE1BVExBQiBheGVzIChzcGVlZCwgeWF3IHJhdGUsIHRvdGFsIG1vdG9yIGN1cnJlbnQsIHBhdGgpIGZvciB0aGUKJSAgIHNlbGVjdGVkIHNjZW5hcmlvIGFuZCBjb250cm9sbGVycy4gQnV0dG9ucyBjYW4gcmVsb2FkIHRoZSBzYXZlZCByZXN1bHRzLCBzaG93CiUgICB0aGUgc3R1ZHkncyBvd24gZmlndXJlcywgZXhwb3J0IHRoZSBwbG90cywgb3BlbiBhIG1vZGVsIGluIFNpbXVsaW5rLCBvciBydW4KJSAgIHRoZSBzdHVkeS4gTm90aGluZyBpbiBmdXRzYWxfc3R1ZHlfcGFydDEubSBoYXMgdG8gY2hhbmdlLgolCiUgICBSRVFVSVJFTUVOVFMgIE1BVExBQiBSMjAyMWErICh1aWh0bWwgZXZlbnRzKSwgdGhlIGZpbGVzIG9mIGZ1dHNhbF9zdHVkeV9wYXJ0MSwKJSAgIGFuZCBmb3IgcnVubmluZyB0aGUgc3R1ZHk6IFNpbXVsaW5rIGFuZCBGdXp6eSBMb2dpYyBUb29sYm94LgolICAgUnVuIGl0IGZyb20gdGhlIGZvbGRlciB0aGF0IGNvbnRhaW5zIGZ1dHNhbF9zdHVkeV9wYXJ0MS5tIGFuZCB0aGUgcmVzdWx0cyBmb2xkZXIuCiUKJSAgIE5PVCBURVNURUQgaW4gTUFUTEFCIGJ5IGl0cyBhdXRob3IuIEFsbCBzdHVkeSBwYXJhbWV0ZXJzIHJlbWFpbiBhc3N1bWVkIHZhbHVlcy4KCmlmIG5hcmdpbiA8IDEgfHwgaXNlbXB0eShvdXREaXIpLCBvdXREaXIgPSAnZnV0c2FsX3Jlc3VsdHMnOyBlbmQKaGVyZSAgICAgPSBmaWxlcGFydHMobWZpbGVuYW1lKCdmdWxscGF0aCcpKTsKaHRtbEZpbGUgPSBmdWxsZmlsZShoZXJlLCdmdXRzYWxfZ3VpLmh0bWwnKTsKYXNzZXJ0KGlzZmlsZShodG1sRmlsZSksJ2Z1dHNhbF9ndWkuaHRtbCBtdXN0IGJlIGluIHRoZSBzYW1lIGZvbGRlciBhcyBmdXRzYWxfZ3VpLm0nKTsKCmFwcC5vdXREaXIgID0gY2hhcihvdXREaXIpOwphcHAuYXJtcyAgICA9IHsnUicsJ1AnLCdGJywnUEwnLCdIMSd9OwphcHAuYXJtTm0gICA9IHsnRXhpc3RpbmcgKG9wZW4tbG9vcCknLCdQSUQnLCdGdXp6eS1QSScsJ1BJRCArIHNsZXcgbGltaXQnLCdQSUQgKyBGdXp6eSBzdXBlcnZpc29yJ307CmFwcC5zY05hbWVzID0geydsYXVuY2gnLCdyZXZlcnNhbCcsJ3NoYXJwX3R1cm4nLCdzcG90X3R1cm4nLCdzbGFsb20nLCdiYWxsX2hpdCd9OwphcHAuY29sICAgICA9IFswLjQ1IDAuNDUgMC40NTsgIDAuMDAgMC4zNSAwLjc1OyAgMC45MCAwLjQ1IDAuMDA7ICAwLjAwIDAuNjAgMC4zMDsgIDAuODAgMC4xMCAwLjEwXTsKYXBwLmhhcyAgICAgPSBmYWxzZTsKYXBwLlIgPSBzdHJ1Y3Q7IGFwcC5NID0gc3RydWN0OwphcHAuc2VsLnNjZW5hcmlvID0gJ3NoYXJwX3R1cm4nOwphcHAuc2VsLmFybXMgICAgID0gYXBwLmFybXM7CgpmaWcgPSB1aWZpZ3VyZSgnTmFtZScsJ0Z1dHNhbCBzdHVkeSBleHBsb3JlcicsJ1Bvc2l0aW9uJyxbNjAgNjAgMTMyMCA4MDBdLCdDb2xvcicsJ3cnKTsKZ2wgID0gdWlncmlkbGF5b3V0KGZpZyxbMSAyXSwnQ29sdW1uV2lkdGgnLHs0MDAsJzF4J30sJ1Jvd0hlaWdodCcseycxeCd9LCAuLi4KICAgICdQYWRkaW5nJywwLCdDb2x1bW5TcGFjaW5nJywwKTsKaCA9IHVpaHRtbChnbCwnSFRNTFNvdXJjZScsaHRtbEZpbGUpOwpoLkxheW91dC5Sb3cgPSAxOyBoLkxheW91dC5Db2x1bW4gPSAxOwpwbCA9IHVpZ3JpZGxheW91dChnbCxbMiAyXSwnUGFkZGluZycsWzEwIDEwIDEwIDEwXSwnUm93U3BhY2luZycsMTAsJ0NvbHVtblNwYWNpbmcnLDEwKTsKcGwuTGF5b3V0LlJvdyA9IDE7IHBsLkxheW91dC5Db2x1bW4gPSAyOwpheCA9IGdvYmplY3RzKDEsNCk7CmZvciBrID0gMTo0CiAgICBheChrKSA9IHVpYXhlcyhwbCk7CiAgICBheChrKS5MYXlvdXQuUm93ID0gY2VpbChrLzIpOyBheChrKS5MYXlvdXQuQ29sdW1uID0gbW9kKGstMSwyKSsxOwplbmQKYXBwLmF4ID0gYXg7IGFwcC5oID0gaDsKZmlnLlVzZXJEYXRhID0gYXBwOwpoLkhUTUxFdmVudFJlY2VpdmVkRmNuID0gQChzcmMsZXZ0KSBvbkV2ZW50KHNyYyxldnQsZmlnKTsKZW5kCgolJSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KZnVuY3Rpb24gb25FdmVudChzcmMsZXZ0LGZpZykKYXBwID0gZmlnLlVzZXJEYXRhOwp0cnkKICAgIHN3aXRjaCBldnQuSFRNTEV2ZW50TmFtZQogICAgICAgIGNhc2UgJ1JlYWR5JwogICAgICAgICAgICBhcHAgPSBsb2FkUmVzdWx0cyhhcHApOyBmaWcuVXNlckRhdGEgPSBhcHA7CiAgICAgICAgICAgIHB1c2hJbml0KHNyYyxhcHApOwoKICAgICAgICBjYXNlICdTZWxlY3QnCiAgICAgICAgICAgIGQgPSBldnQuSFRNTEV2ZW50RGF0YTsKICAgICAgICAgICAgc2MgPSBjaGFyKHN0cmluZyhkLnNjZW5hcmlvKSk7CiAgICAgICAgICAgIGlmIGFueShzdHJjbXAoc2MsYXBwLnNjTmFtZXMpKSwgYXBwLnNlbC5zY2VuYXJpbyA9IHNjOyBlbmQKICAgICAgICAgICAgYXBwLnNlbC5hcm1zID0gc3BsaXRBcm1zKGQuYXJtcyxhcHAuYXJtcyk7CiAgICAgICAgICAgIGZpZy5Vc2VyRGF0YSA9IGFwcDsKICAgICAgICAgICAgcmVmcmVzaChzcmMsYXBwKTsKCiAgICAgICAgY2FzZSAnUmVsb2FkJwogICAgICAgICAgICBhcHAgPSBsb2FkUmVzdWx0cyhhcHApOyBmaWcuVXNlckRhdGEgPSBhcHA7CiAgICAgICAgICAgIHB1c2hJbml0KHNyYyxhcHApOwogICAgICAgICAgICBzZW5kRXZlbnRUb0hUTUxTb3VyY2Uoc3JjLCdTdGF0dXMnLCdSZXN1bHRzIHJlbG9hZGVkLicpOwoKICAgICAgICBjYXNlICdTaG93RmlndXJlcycKICAgICAgICAgICAgcmVxdWlyZVJlc3VsdHMoYXBwKTsKICAgICAgICAgICAgZnV0c2FsX3N0dWR5X3BhcnQxKCdwbG90JyxzdHJ1Y3QoJ291dERpcicsYXBwLm91dERpcikpOwogICAgICAgICAgICBzZW5kRXZlbnRUb0hUTUxTb3VyY2Uoc3JjLCdTdGF0dXMnLCdTdHVkeSBmaWd1cmVzIG9wZW5lZC4nKTsKCiAgICAgICAgY2FzZSAnT3Blbk1vZGVsJwogICAgICAgICAgICBkID0gZXZ0LkhUTUxFdmVudERhdGE7CiAgICAgICAgICAgIGFybSA9IGNoYXIoc3RyaW5nKGQuYXJtKSk7IHNjID0gY2hhcihzdHJpbmcoZC5zY2VuYXJpbykpOwogICAgICAgICAgICBpZiB+YW55KHN0cmNtcChhcm0sYXBwLmFybXMpKSB8fCB+YW55KHN0cmNtcChzYyxhcHAuc2NOYW1lcykpCiAgICAgICAgICAgICAgICBlcnJvcignVW5rbm93biBhcm0gb3Igc2NlbmFyaW8uJyk7CiAgICAgICAgICAgIGVuZAogICAgICAgICAgICBmdXRzYWxfc3R1ZHlfcGFydDEoJ29wZW4nLHN0cnVjdCgnb3V0RGlyJyxhcHAub3V0RGlyLCdhcm0nLGFybSwnc2NlbmFyaW8nLHNjKSk7CiAgICAgICAgICAgIHNlbmRFdmVudFRvSFRNTFNvdXJjZShzcmMsJ1N0YXR1cycsc3ByaW50ZignT3BlbmVkIGZ1dHNhbF8lcywgc2NlbmFyaW8gJXMuIFByZXNzIFJ1biBpbiBTaW11bGluay4nLGFybSxzYykpOwoKICAgICAgICBjYXNlICdSdW5TdHVkeScKICAgICAgICAgICAgZCA9IGV2dC5IVE1MRXZlbnREYXRhOwogICAgICAgICAgICBuTUMgPSBtYXgoMCxtaW4oMjAwLHJvdW5kKGRvdWJsZShkLm5NQykpKSk7CiAgICAgICAgICAgIG1vZGUgPSAnYWxsJzsgaWYgbG9naWNhbChkLmZvcmNlKSwgbW9kZSA9ICdmb3JjZSc7IGVuZAogICAgICAgICAgICBzZW5kRXZlbnRUb0hUTUxTb3VyY2Uoc3JjLCdCdXN5JyxzcHJpbnRmKCdSdW5uaW5nIHN0dWR5ICglcywgJWQgTW9udGUtQ2FybG8gc2FtcGxlcykuLi4nLG1vZGUsbk1DKSk7CiAgICAgICAgICAgIGRyYXdub3c7CiAgICAgICAgICAgIGZ1dHNhbF9zdHVkeV9wYXJ0MShtb2RlLHN0cnVjdCgnb3V0RGlyJyxhcHAub3V0RGlyLCduTUMnLG5NQykpOwogICAgICAgICAgICBhcHAgPSBsb2FkUmVzdWx0cyhhcHApOyBmaWcuVXNlckRhdGEgPSBhcHA7CiAgICAgICAgICAgIHB1c2hJbml0KHNyYyxhcHApOwogICAgICAgICAgICBzZW5kRXZlbnRUb0hUTUxTb3VyY2Uoc3JjLCdEb25lJywnU3R1ZHkgZmluaXNoZWQuIFJlc3VsdHMgcmVsb2FkZWQuJyk7CgogICAgICAgIGNhc2UgJ0V4cG9ydCcKICAgICAgICAgICAgcmVxdWlyZVJlc3VsdHMoYXBwKTsKICAgICAgICAgICAgW2ZpbGUscGF0aF0gPSB1aXB1dGZpbGUoeycqLnBuZyc7JyoucGRmJ30sJ0V4cG9ydCBwbG90cycsJ2Z1dHNhbF9ndWlfcGxvdHMucG5nJyk7CiAgICAgICAgICAgIGlmIGlzZXF1YWwoZmlsZSwwKQogICAgICAgICAgICAgICAgc2VuZEV2ZW50VG9IVE1MU291cmNlKHNyYywnU3RhdHVzJywnRXhwb3J0IGNhbmNlbGxlZC4nKTsgcmV0dXJuCiAgICAgICAgICAgIGVuZAogICAgICAgICAgICBmMiA9IGZpZ3VyZSgnVmlzaWJsZScsJ29mZicsJ0NvbG9yJywndycsJ1Bvc2l0aW9uJyxbMTAwIDEwMCAxMjAwIDgwMF0pOwogICAgICAgICAgICBjbGVhbnVwID0gb25DbGVhbnVwKEAoKSBjbG9zZShmMikpOwogICAgICAgICAgICB0bCA9IHRpbGVkbGF5b3V0KGYyLDIsMiwnVGlsZVNwYWNpbmcnLCdjb21wYWN0Jyk7CiAgICAgICAgICAgIGEyID0gZ29iamVjdHMoMSw0KTsKICAgICAgICAgICAgZm9yIGsgPSAxOjQsIGEyKGspID0gbmV4dHRpbGUodGwpOyBlbmQKICAgICAgICAgICAgZHJhd1Bsb3RzKGEyLGFwcCk7CiAgICAgICAgICAgIGV4cG9ydGdyYXBoaWNzKGYyLGZ1bGxmaWxlKHBhdGgsZmlsZSksJ1Jlc29sdXRpb24nLDMwMCk7CiAgICAgICAgICAgIHNlbmRFdmVudFRvSFRNTFNvdXJjZShzcmMsJ1N0YXR1cycsWydFeHBvcnRlZCAnIGZpbGVdKTsKCiAgICAgICAgb3RoZXJ3aXNlCiAgICAgICAgICAgIGVycm9yKCdVbmtub3duIGV2ZW50OiAlcycsZXZ0LkhUTUxFdmVudE5hbWUpOwogICAgZW5kCmNhdGNoIE1FCiAgICBmcHJpbnRmKCdmdXRzYWxfZ3VpIGVycm9yOiAlc1xuJyxNRS5tZXNzYWdlKTsKICAgIHNlbmRFdmVudFRvSFRNTFNvdXJjZShzcmMsJ0Vycm9yJyxNRS5tZXNzYWdlKTsKZW5kCmVuZAoKJSUgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmZ1bmN0aW9uIGFwcCA9IGxvYWRSZXN1bHRzKGFwcCkKZiA9IGZ1bGxmaWxlKGFwcC5vdXREaXIsJ25vbWluYWxfcmVzdWx0cy5tYXQnKTsKYXBwLmhhcyA9IGlzZmlsZShmKTsKaWYgYXBwLmhhcwogICAgUyA9IGxvYWQoZik7CiAgICBhcHAuUiA9IFMuUjsgYXBwLk0gPSBTLk07CiAgICBhcHAuYXJtcyA9IGNlbGxzdHIoUy5hcm1zKTsgYXBwLnNjTmFtZXMgPSBjZWxsc3RyKFMuc2NOYW1lcyk7CiAgICBhcHAuc2VsLmFybXMgPSBpbnRlcnNlY3QoYXBwLnNlbC5hcm1zLGFwcC5hcm1zLCdzdGFibGUnKTsKICAgIGlmIH5hbnkoc3RyY21wKGFwcC5zZWwuc2NlbmFyaW8sYXBwLnNjTmFtZXMpKSwgYXBwLnNlbC5zY2VuYXJpbyA9IGFwcC5zY05hbWVzezF9OyBlbmQKZW5kCmVuZAoKZnVuY3Rpb24gcmVxdWlyZVJlc3VsdHMoYXBwKQppZiB+YXBwLmhhcywgZXJyb3IoJ05vIHNhdmVkIHJlc3VsdHMgeWV0LiBSdW4gdGhlIHN0dWR5IGZpcnN0LicpOyBlbmQKZW5kCgpmdW5jdGlvbiBwdXNoSW5pdChzcmMsYXBwKQpuICAgPSBudW1lbChhcHAuYXJtcyk7CmhleCA9IHN0cmluZ3MoMSxuKTsKZm9yIGkgPSAxOm4KICAgIGMgPSByb3VuZCgyNTUqYXBwLmNvbChtaW4oaSxzaXplKGFwcC5jb2wsMSkpLDopKTsKICAgIGhleChpKSA9IHN0cmluZyhzcHJpbnRmKCcjJTAyWCUwMlglMDJYJyxjKSk7CmVuZApubSA9IHN0cmluZ3MoMSxuKTsKZm9yIGkgPSAxOm4KICAgIGlmIGkgPD0gbnVtZWwoYXBwLmFybU5tKSwgbm0oaSkgPSBzdHJpbmcoYXBwLmFybU5te2l9KTsgZWxzZSwgbm0oaSkgPSBzdHJpbmcoYXBwLmFybXN7aX0pOyBlbmQKZW5kCmQgPSBzdHJ1Y3QoJ2hhcycsYXBwLmhhcywnYXJtcycsc3RyaW5nKGFwcC5hcm1zKSwnbmFtZXMnLG5tLCdjb2xvcnMnLGhleCwgLi4uCiAgICAnc2NlbmFyaW9zJyxzdHJpbmcoYXBwLnNjTmFtZXMpLCdzY2VuYXJpbycsc3RyaW5nKGFwcC5zZWwuc2NlbmFyaW8pKTsKc2VuZEV2ZW50VG9IVE1MU291cmNlKHNyYywnSW5pdCcsZCk7CmVuZAoKZnVuY3Rpb24gYXJtcyA9IHNwbGl0QXJtcyh4LGFsbG93ZWQpCnMgPSBjaGFyKHN0cmluZyh4KSk7CmlmIGlzZW1wdHkocyksIGFybXMgPSB7fTsgcmV0dXJuOyBlbmQKYXJtcyA9IHN0cnNwbGl0KHMsJywnKTsKYXJtcyA9IGludGVyc2VjdChhcm1zLGFsbG93ZWQsJ3N0YWJsZScpOyAgICAgICUgdmFsaWRhdGUgYWdhaW5zdCB0aGUga25vd24gYXJtcwplbmQKCmZ1bmN0aW9uIHJlZnJlc2goc3JjLGFwcCkKZHJhd1Bsb3RzKGFwcC5heCxhcHApOwppZiBhcHAuaGFzCiAgICBzZW5kRXZlbnRUb0hUTUxTb3VyY2Uoc3JjLCdNZXRyaWNzJyxtZXRyaWNzUGF5bG9hZChhcHApKTsKZW5kCmVuZAoKZnVuY3Rpb24gZCA9IG1ldHJpY3NQYXlsb2FkKGFwcCkKZmxkID0geydJQUV2JywnSUFFdycsJ3BrSScsJ21pblZiJywndXRpbCcsJ3Q5MCd9OwpmbXQgPSB7JyUuM2YnLCclLjNmJywnJS4yZicsJyUuMmYnLCclLjJmJywnJS4yZid9OwpzZWwgPSBhcHAuc2VsLmFybXM7CmlmIGlzZW1wdHkoc2VsKSwgZCA9IHN0cnVjdCgncm93cycsW10pOyByZXR1cm47IGVuZApWID0gbmFuKG51bWVsKHNlbCksbnVtZWwoZmxkKSk7CmZvciBpID0gMTpudW1lbChzZWwpCiAgICBtID0gYXBwLk0uKGFwcC5zZWwuc2NlbmFyaW8pLihzZWx7aX0pOwogICAgZm9yIGogPSAxOm51bWVsKGZsZCksIFYoaSxqKSA9IG0uKGZsZHtqfSk7IGVuZAplbmQKYmVzdCA9IHplcm9zKG51bWVsKHNlbCksbnVtZWwoZmxkKSk7CmZvciBqID0gMTpudW1lbChmbGQpCiAgICBjb2wgPSBWKDosaik7CiAgICBpZiBhbGwoaXNuYW4oY29sKSksIGNvbnRpbnVlOyBlbmQKICAgIGlmIHN0cmNtcChmbGR7an0sJ21pblZiJyksIHRndCA9IG1heChjb2wpOyBlbHNlLCB0Z3QgPSBtaW4oY29sKTsgZW5kCiAgICBiZXN0KDosaikgPSBkb3VibGUoY29sID09IHRndCk7CmVuZApyb3dzID0gcmVwbWF0KHN0cnVjdCgnYXJtJywnJywnY2VsbHMnLFtdLCdiZXN0JyxbXSksMSxudW1lbChzZWwpKTsKZm9yIGkgPSAxOm51bWVsKHNlbCkKICAgIGMgPSBzdHJpbmdzKDEsbnVtZWwoZmxkKSk7CiAgICBmb3IgaiA9IDE6bnVtZWwoZmxkKQogICAgICAgIGlmIGlzbmFuKFYoaSxqKSksIGMoaikgPSAiLSI7IGVsc2UsIGMoaikgPSBzdHJpbmcoc3ByaW50ZihmbXR7an0sVihpLGopKSk7IGVuZAogICAgZW5kCiAgICByb3dzKGkpLmFybSA9IHNlbHtpfTsgcm93cyhpKS5jZWxscyA9IGM7IHJvd3MoaSkuYmVzdCA9IGJlc3QoaSw6KTsKZW5kCmQgPSBzdHJ1Y3QoJ3Jvd3MnLHJvd3MpOwplbmQKCiUlIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpmdW5jdGlvbiBkcmF3UGxvdHMoYXgsYXBwKQpmb3IgayA9IDE6bnVtZWwoYXgpCiAgICBsZWdlbmQoYXgoayksJ29mZicpOyBjbGEoYXgoaykpOyBob2xkKGF4KGspLCdvbicpOyBncmlkKGF4KGspLCdvbicpOyBib3goYXgoayksJ29uJyk7CiAgICBheChrKS5HcmlkQWxwaGEgPSAwLjE1OyBheChrKS5Gb250U2l6ZSA9IDEwOwplbmQKc2VsID0gYXBwLnNlbC5hcm1zOwppZiB+YXBwLmhhcwogICAgdGV4dChheCgxKSwwLjUsMC41LCdObyBzYXZlZCByZXN1bHRzIHlldCcsJ1VuaXRzJywnbm9ybWFsaXplZCcsJ0hvcml6b250YWxBbGlnbm1lbnQnLCdjZW50ZXInKTsKICAgIHJldHVybgplbmQKUyA9IGFwcC5SLihhcHAuc2VsLnNjZW5hcmlvKTsKZm9yIGkgPSAxOm51bWVsKHNlbCkKICAgIGlhID0gZmluZChzdHJjbXAoYXBwLmFybXMsc2Vse2l9KSwxKTsKICAgIGMgID0gYXBwLmNvbChtaW4oaWEsc2l6ZShhcHAuY29sLDEpKSw6KTsKICAgIGQgID0gUy4oc2Vse2l9KTsKICAgIG5tID0gYXBwLmFybU5te21pbihpYSxudW1lbChhcHAuYXJtTm0pKX07CiAgICBwbG90KGF4KDEpLGQudCxkLnYsJ0NvbG9yJyxjLCdMaW5lV2lkdGgnLDEuNSwnRGlzcGxheU5hbWUnLG5tKTsKICAgIHBsb3QoYXgoMiksZC50LGQudywnQ29sb3InLGMsJ0xpbmVXaWR0aCcsMS41KTsKICAgIHBsb3QoYXgoMyksZC50LGQuaUwrZC5pUiwnQ29sb3InLGMsJ0xpbmVXaWR0aCcsMS41KTsKICAgIHBsb3QoYXgoNCksZC54LGQueSwnQ29sb3InLGMsJ0xpbmVXaWR0aCcsMS41KTsKZW5kCmlmIH5pc2VtcHR5KHNlbCkKICAgIGQwID0gUy4oc2VsezF9KTsKICAgIHBsb3QoYXgoMSksZDAudCxkMC52Y21kLCdrLS0nLCdMaW5lV2lkdGgnLDEuMSwnRGlzcGxheU5hbWUnLCdvcGVyYXRvciBjb21tYW5kJyk7CiAgICBwbG90KGF4KDIpLGQwLnQsZDAud2NtZCwnay0tJywnTGluZVdpZHRoJywxLjEpOwogICAgbGVnZW5kKGF4KDEpLCdMb2NhdGlvbicsJ2Jlc3QnLCdCb3gnLCdvZmYnLCdGb250U2l6ZScsOCk7CiAgICBheGlzKGF4KDQpLCdlcXVhbCcpOwplbmQKdHRsID0gc3RycmVwKGFwcC5zZWwuc2NlbmFyaW8sJ18nLCcgJyk7CnRpdGxlKGF4KDEpLFsnU3BlZWQsICcgdHRsXSwnRm9udFdlaWdodCcsJ25vcm1hbCcpOyAgICAgICAgICAgeWxhYmVsKGF4KDEpLCd2IChtL3MpJyk7CnRpdGxlKGF4KDIpLCdZYXcgcmF0ZScsJ0ZvbnRXZWlnaHQnLCdub3JtYWwnKTsgICAgICAgICAgICAgICAgeWxhYmVsKGF4KDIpLCdcb21lZ2EgKHJhZC9zKScpOwp0aXRsZShheCgzKSwnVG90YWwgbW90b3IgY3VycmVudCcsJ0ZvbnRXZWlnaHQnLCdub3JtYWwnKTsgICAgIHlsYWJlbChheCgzKSwnSSAoQSknKTsKdGl0bGUoYXgoNCksJ1BhdGggaW4gdGhlIGZsb29yIHBsYW5lJywnRm9udFdlaWdodCcsJ25vcm1hbCcpOyB4bGFiZWwoYXgoNCksJ3ggKG0pJyk7IHlsYWJlbChheCg0KSwneSAobSknKTsKeGxhYmVsKGF4KDEpLCdUaW1lIChzKScpOyB4bGFiZWwoYXgoMiksJ1RpbWUgKHMpJyk7IHhsYWJlbChheCgzKSwnVGltZSAocyknKTsKZW5kCg==">Download</a></h2><pre>function futsal_gui(outDir)
+%FUTSAL_GUI  Explorer for the results of futsal_study_part1.
+%
+%   futsal_gui                 uses the folder &#x27;futsal_results&#x27; (relative to the
+%                              current folder, as futsal_study_part1 does)
+%   futsal_gui(&#x27;my_results&#x27;)   uses another results folder
+%
+%   Left: HTML control panel (futsal_gui.html, must sit next to this file).
+%   Right: four MATLAB axes (speed, yaw rate, total motor current, path) for the
+%   selected scenario and controllers. Buttons can reload the saved results, show
+%   the study&#x27;s own figures, export the plots, open a model in Simulink, or run
+%   the study. Nothing in futsal_study_part1.m has to change.
+%
+%   REQUIREMENTS  MATLAB R2021a+ (uihtml events), the files of futsal_study_part1,
+%   and for running the study: Simulink and Fuzzy Logic Toolbox.
+%   Run it from the folder that contains futsal_study_part1.m and the results folder.
+%
+%   NOT TESTED in MATLAB by its author. All study parameters remain assumed values.
+
+if nargin &lt; 1 || isempty(outDir), outDir = &#x27;futsal_results&#x27;; end
+here     = fileparts(mfilename(&#x27;fullpath&#x27;));
+htmlFile = fullfile(here,&#x27;futsal_gui.html&#x27;);
+assert(isfile(htmlFile),&#x27;futsal_gui.html must be in the same folder as futsal_gui.m&#x27;);
+
+app.outDir  = char(outDir);
+app.arms    = {&#x27;R&#x27;,&#x27;P&#x27;,&#x27;F&#x27;,&#x27;PL&#x27;,&#x27;H1&#x27;};
+app.armNm   = {&#x27;Existing (open-loop)&#x27;,&#x27;PID&#x27;,&#x27;Fuzzy-PI&#x27;,&#x27;PID + slew limit&#x27;,&#x27;PID + Fuzzy supervisor&#x27;};
+app.scNames = {&#x27;launch&#x27;,&#x27;reversal&#x27;,&#x27;sharp_turn&#x27;,&#x27;spot_turn&#x27;,&#x27;slalom&#x27;,&#x27;ball_hit&#x27;};
+app.col     = [0.45 0.45 0.45;  0.00 0.35 0.75;  0.90 0.45 0.00;  0.00 0.60 0.30;  0.80 0.10 0.10];
+app.has     = false;
+app.R = struct; app.M = struct;
+app.sel.scenario = &#x27;sharp_turn&#x27;;
+app.sel.arms     = app.arms;
+
+fig = uifigure(&#x27;Name&#x27;,&#x27;Futsal study explorer&#x27;,&#x27;Position&#x27;,[60 60 1320 800],&#x27;Color&#x27;,&#x27;w&#x27;);
+gl  = uigridlayout(fig,[1 2],&#x27;ColumnWidth&#x27;,{400,&#x27;1x&#x27;},&#x27;RowHeight&#x27;,{&#x27;1x&#x27;}, ...
+    &#x27;Padding&#x27;,0,&#x27;ColumnSpacing&#x27;,0);
+h = uihtml(gl,&#x27;HTMLSource&#x27;,htmlFile);
+h.Layout.Row = 1; h.Layout.Column = 1;
+pl = uigridlayout(gl,[2 2],&#x27;Padding&#x27;,[10 10 10 10],&#x27;RowSpacing&#x27;,10,&#x27;ColumnSpacing&#x27;,10);
+pl.Layout.Row = 1; pl.Layout.Column = 2;
+ax = gobjects(1,4);
+for k = 1:4
+    ax(k) = uiaxes(pl);
+    ax(k).Layout.Row = ceil(k/2); ax(k).Layout.Column = mod(k-1,2)+1;
+end
+app.ax = ax; app.h = h;
+fig.UserData = app;
+h.HTMLEventReceivedFcn = @(src,evt) onEvent(src,evt,fig);
+end
+
+%% ------------------------------------------------------------------------
+function onEvent(src,evt,fig)
+app = fig.UserData;
+try
+    switch evt.HTMLEventName
+        case &#x27;Ready&#x27;
+            app = loadResults(app); fig.UserData = app;
+            pushInit(src,app);
+
+        case &#x27;Select&#x27;
+            d = evt.HTMLEventData;
+            sc = char(string(d.scenario));
+            if any(strcmp(sc,app.scNames)), app.sel.scenario = sc; end
+            app.sel.arms = splitArms(d.arms,app.arms);
+            fig.UserData = app;
+            refresh(src,app);
+
+        case &#x27;Reload&#x27;
+            app = loadResults(app); fig.UserData = app;
+            pushInit(src,app);
+            sendEventToHTMLSource(src,&#x27;Status&#x27;,&#x27;Results reloaded.&#x27;);
+
+        case &#x27;ShowFigures&#x27;
+            requireResults(app);
+            futsal_study_part1(&#x27;plot&#x27;,struct(&#x27;outDir&#x27;,app.outDir));
+            sendEventToHTMLSource(src,&#x27;Status&#x27;,&#x27;Study figures opened.&#x27;);
+
+        case &#x27;OpenModel&#x27;
+            d = evt.HTMLEventData;
+            arm = char(string(d.arm)); sc = char(string(d.scenario));
+            if ~any(strcmp(arm,app.arms)) || ~any(strcmp(sc,app.scNames))
+                error(&#x27;Unknown arm or scenario.&#x27;);
+            end
+            futsal_study_part1(&#x27;open&#x27;,struct(&#x27;outDir&#x27;,app.outDir,&#x27;arm&#x27;,arm,&#x27;scenario&#x27;,sc));
+            sendEventToHTMLSource(src,&#x27;Status&#x27;,sprintf(&#x27;Opened futsal_%s, scenario %s. Press Run in Simulink.&#x27;,arm,sc));
+
+        case &#x27;RunStudy&#x27;
+            d = evt.HTMLEventData;
+            nMC = max(0,min(200,round(double(d.nMC))));
+            mode = &#x27;all&#x27;; if logical(d.force), mode = &#x27;force&#x27;; end
+            sendEventToHTMLSource(src,&#x27;Busy&#x27;,sprintf(&#x27;Running study (%s, %d Monte-Carlo samples)...&#x27;,mode,nMC));
+            drawnow;
+            futsal_study_part1(mode,struct(&#x27;outDir&#x27;,app.outDir,&#x27;nMC&#x27;,nMC));
+            app = loadResults(app); fig.UserData = app;
+            pushInit(src,app);
+            sendEventToHTMLSource(src,&#x27;Done&#x27;,&#x27;Study finished. Results reloaded.&#x27;);
+
+        case &#x27;Export&#x27;
+            requireResults(app);
+            [file,path] = uiputfile({&#x27;*.png&#x27;;&#x27;*.pdf&#x27;},&#x27;Export plots&#x27;,&#x27;futsal_gui_plots.png&#x27;);
+            if isequal(file,0)
+                sendEventToHTMLSource(src,&#x27;Status&#x27;,&#x27;Export cancelled.&#x27;); return
+            end
+            f2 = figure(&#x27;Visible&#x27;,&#x27;off&#x27;,&#x27;Color&#x27;,&#x27;w&#x27;,&#x27;Position&#x27;,[100 100 1200 800]);
+            cleanup = onCleanup(@() close(f2));
+            tl = tiledlayout(f2,2,2,&#x27;TileSpacing&#x27;,&#x27;compact&#x27;);
+            a2 = gobjects(1,4);
+            for k = 1:4, a2(k) = nexttile(tl); end
+            drawPlots(a2,app);
+            exportgraphics(f2,fullfile(path,file),&#x27;Resolution&#x27;,300);
+            sendEventToHTMLSource(src,&#x27;Status&#x27;,[&#x27;Exported &#x27; file]);
+
+        otherwise
+            error(&#x27;Unknown event: %s&#x27;,evt.HTMLEventName);
+    end
+catch ME
+    fprintf(&#x27;futsal_gui error: %s\n&#x27;,ME.message);
+    sendEventToHTMLSource(src,&#x27;Error&#x27;,ME.message);
+end
+end
+
+%% ------------------------------------------------------------------------
+function app = loadResults(app)
+f = fullfile(app.outDir,&#x27;nominal_results.mat&#x27;);
+app.has = isfile(f);
+if app.has
+    S = load(f);
+    app.R = S.R; app.M = S.M;
+    app.arms = cellstr(S.arms); app.scNames = cellstr(S.scNames);
+    app.sel.arms = intersect(app.sel.arms,app.arms,&#x27;stable&#x27;);
+    if ~any(strcmp(app.sel.scenario,app.scNames)), app.sel.scenario = app.scNames{1}; end
+end
+end
+
+function requireResults(app)
+if ~app.has, error(&#x27;No saved results yet. Run the study first.&#x27;); end
+end
+
+function pushInit(src,app)
+n   = numel(app.arms);
+hex = strings(1,n);
+for i = 1:n
+    c = round(255*app.col(min(i,size(app.col,1)),:));
+    hex(i) = string(sprintf(&#x27;#%02X%02X%02X&#x27;,c));
+end
+nm = strings(1,n);
+for i = 1:n
+    if i &lt;= numel(app.armNm), nm(i) = string(app.armNm{i}); else, nm(i) = string(app.arms{i}); end
+end
+d = struct(&#x27;has&#x27;,app.has,&#x27;arms&#x27;,string(app.arms),&#x27;names&#x27;,nm,&#x27;colors&#x27;,hex, ...
+    &#x27;scenarios&#x27;,string(app.scNames),&#x27;scenario&#x27;,string(app.sel.scenario));
+sendEventToHTMLSource(src,&#x27;Init&#x27;,d);
+end
+
+function arms = splitArms(x,allowed)
+s = char(string(x));
+if isempty(s), arms = {}; return; end
+arms = strsplit(s,&#x27;,&#x27;);
+arms = intersect(arms,allowed,&#x27;stable&#x27;);      % validate against the known arms
+end
+
+function refresh(src,app)
+drawPlots(app.ax,app);
+if app.has
+    sendEventToHTMLSource(src,&#x27;Metrics&#x27;,metricsPayload(app));
+end
+end
+
+function d = metricsPayload(app)
+fld = {&#x27;IAEv&#x27;,&#x27;IAEw&#x27;,&#x27;pkI&#x27;,&#x27;minVb&#x27;,&#x27;util&#x27;,&#x27;t90&#x27;};
+fmt = {&#x27;%.3f&#x27;,&#x27;%.3f&#x27;,&#x27;%.2f&#x27;,&#x27;%.2f&#x27;,&#x27;%.2f&#x27;,&#x27;%.2f&#x27;};
+sel = app.sel.arms;
+if isempty(sel), d = struct(&#x27;rows&#x27;,[]); return; end
+V = nan(numel(sel),numel(fld));
+for i = 1:numel(sel)
+    m = app.M.(app.sel.scenario).(sel{i});
+    for j = 1:numel(fld), V(i,j) = m.(fld{j}); end
+end
+best = zeros(numel(sel),numel(fld));
+for j = 1:numel(fld)
+    col = V(:,j);
+    if all(isnan(col)), continue; end
+    if strcmp(fld{j},&#x27;minVb&#x27;), tgt = max(col); else, tgt = min(col); end
+    best(:,j) = double(col == tgt);
+end
+rows = repmat(struct(&#x27;arm&#x27;,&#x27;&#x27;,&#x27;cells&#x27;,[],&#x27;best&#x27;,[]),1,numel(sel));
+for i = 1:numel(sel)
+    c = strings(1,numel(fld));
+    for j = 1:numel(fld)
+        if isnan(V(i,j)), c(j) = &quot;-&quot;; else, c(j) = string(sprintf(fmt{j},V(i,j))); end
+    end
+    rows(i).arm = sel{i}; rows(i).cells = c; rows(i).best = best(i,:);
+end
+d = struct(&#x27;rows&#x27;,rows);
+end
+
+%% ------------------------------------------------------------------------
+function drawPlots(ax,app)
+for k = 1:numel(ax)
+    legend(ax(k),&#x27;off&#x27;); cla(ax(k)); hold(ax(k),&#x27;on&#x27;); grid(ax(k),&#x27;on&#x27;); box(ax(k),&#x27;on&#x27;);
+    ax(k).GridAlpha = 0.15; ax(k).FontSize = 10;
+end
+sel = app.sel.arms;
+if ~app.has
+    text(ax(1),0.5,0.5,&#x27;No saved results yet&#x27;,&#x27;Units&#x27;,&#x27;normalized&#x27;,&#x27;HorizontalAlignment&#x27;,&#x27;center&#x27;);
+    return
+end
+S = app.R.(app.sel.scenario);
+for i = 1:numel(sel)
+    ia = find(strcmp(app.arms,sel{i}),1);
+    c  = app.col(min(ia,size(app.col,1)),:);
+    d  = S.(sel{i});
+    nm = app.armNm{min(ia,numel(app.armNm))};
+    plot(ax(1),d.t,d.v,&#x27;Color&#x27;,c,&#x27;LineWidth&#x27;,1.5,&#x27;DisplayName&#x27;,nm);
+    plot(ax(2),d.t,d.w,&#x27;Color&#x27;,c,&#x27;LineWidth&#x27;,1.5);
+    plot(ax(3),d.t,d.iL+d.iR,&#x27;Color&#x27;,c,&#x27;LineWidth&#x27;,1.5);
+    plot(ax(4),d.x,d.y,&#x27;Color&#x27;,c,&#x27;LineWidth&#x27;,1.5);
+end
+if ~isempty(sel)
+    d0 = S.(sel{1});
+    plot(ax(1),d0.t,d0.vcmd,&#x27;k--&#x27;,&#x27;LineWidth&#x27;,1.1,&#x27;DisplayName&#x27;,&#x27;operator command&#x27;);
+    plot(ax(2),d0.t,d0.wcmd,&#x27;k--&#x27;,&#x27;LineWidth&#x27;,1.1);
+    legend(ax(1),&#x27;Location&#x27;,&#x27;best&#x27;,&#x27;Box&#x27;,&#x27;off&#x27;,&#x27;FontSize&#x27;,8);
+    axis(ax(4),&#x27;equal&#x27;);
+end
+ttl = strrep(app.sel.scenario,&#x27;_&#x27;,&#x27; &#x27;);
+title(ax(1),[&#x27;Speed, &#x27; ttl],&#x27;FontWeight&#x27;,&#x27;normal&#x27;);           ylabel(ax(1),&#x27;v (m/s)&#x27;);
+title(ax(2),&#x27;Yaw rate&#x27;,&#x27;FontWeight&#x27;,&#x27;normal&#x27;);                ylabel(ax(2),&#x27;\omega (rad/s)&#x27;);
+title(ax(3),&#x27;Total motor current&#x27;,&#x27;FontWeight&#x27;,&#x27;normal&#x27;);     ylabel(ax(3),&#x27;I (A)&#x27;);
+title(ax(4),&#x27;Path in the floor plane&#x27;,&#x27;FontWeight&#x27;,&#x27;normal&#x27;); xlabel(ax(4),&#x27;x (m)&#x27;); ylabel(ax(4),&#x27;y (m)&#x27;);
+xlabel(ax(1),&#x27;Time (s)&#x27;); xlabel(ax(2),&#x27;Time (s)&#x27;); xlabel(ax(3),&#x27;Time (s)&#x27;);
+end
+</pre><h2>futsal_gui.html <a download="futsal_gui.html" href="data:text/plain;base64,PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KPGhlYWQ+CjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij4KPHRpdGxlPkZ1dHNhbCBzdHVkeSBleHBsb3JlcjwvdGl0bGU+CjxzdHlsZT4KOnJvb3QgewogIC0tYmc6ICNmNGY2Zjc7CiAgLS1zdXJmYWNlOiAjZmZmZmZmOwogIC0tYm9yZGVyOiAjZDVkYmUwOwogIC0tdGV4dDogIzFjMjIyODsKICAtLXRleHQtMjogIzQ2NTE1YjsKICAtLWFjY2VudDogIzBmNmI3MzsKICAtLWFjY2VudC1ob3ZlcjogIzBiNTI1ODsKICAtLWJlc3Q6ICNlM2YyZjM7CiAgLS1kYW5nZXI6ICNhMTI2MjY7CiAgLS1zcGFjZS14czogNHB4OyAtLXNwYWNlLXNtOiA4cHg7IC0tc3BhY2UtbWQ6IDE0cHg7IC0tc3BhY2UtbGc6IDIwcHg7CiAgLS1yYWRpdXM6IDZweDsKICAtLWZvbnQ6ICJTZWdvZSBVSSIsIHN5c3RlbS11aSwgLWFwcGxlLXN5c3RlbSwgIkhlbHZldGljYSBOZXVlIiwgc2Fucy1zZXJpZjsKfQoqIHsgYm94LXNpemluZzogYm9yZGVyLWJveDsgfQpodG1sLCBib2R5IHsgbWFyZ2luOiAwOyBoZWlnaHQ6IDEwMCU7IH0KYm9keSB7CiAgYmFja2dyb3VuZDogdmFyKC0tYmcpOyBjb2xvcjogdmFyKC0tdGV4dCk7IGZvbnQtZmFtaWx5OiB2YXIoLS1mb250KTsKICBmb250LXNpemU6IDEzcHg7IGxpbmUtaGVpZ2h0OiAxLjQ7IHBhZGRpbmc6IHZhcigtLXNwYWNlLW1kKTsKICBvdmVyZmxvdy15OiBhdXRvOwp9CmgxIHsgZm9udC1zaXplOiAxNnB4OyBtYXJnaW46IDAgMCB2YXIoLS1zcGFjZS1tZCk7IGZvbnQtd2VpZ2h0OiA2NTA7IH0Kc2VjdGlvbiB7CiAgYmFja2dyb3VuZDogdmFyKC0tc3VyZmFjZSk7IGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7CiAgYm9yZGVyLXJhZGl1czogdmFyKC0tcmFkaXVzKTsgcGFkZGluZzogdmFyKC0tc3BhY2UtbWQpOyBtYXJnaW4tYm90dG9tOiB2YXIoLS1zcGFjZS1tZCk7Cn0KaDIgeyBmb250LXNpemU6IDExcHg7IGxldHRlci1zcGFjaW5nOiAuMDZlbTsgdGV4dC10cmFuc2Zvcm06IHVwcGVyY2FzZTsgY29sb3I6IHZhcigtLXRleHQtMik7CiAgICAgbWFyZ2luOiAwIDAgdmFyKC0tc3BhY2Utc20pOyBmb250LXdlaWdodDogNjUwOyB9CmxhYmVsIHsgZGlzcGxheTogYmxvY2s7IH0Kc2VsZWN0LCBpbnB1dFt0eXBlPSJudW1iZXIiXSB7CiAgd2lkdGg6IDEwMCU7IHBhZGRpbmc6IDZweCA4cHg7IGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7IGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cyk7CiAgYmFja2dyb3VuZDogI2ZmZjsgY29sb3I6IHZhcigtLXRleHQpOyBmb250OiBpbmhlcml0Owp9Ci5hcm0geyBkaXNwbGF5OiBmbGV4OyBhbGlnbi1pdGVtczogY2VudGVyOyBnYXA6IHZhcigtLXNwYWNlLXNtKTsgcGFkZGluZzogM3B4IDA7IGN1cnNvcjogcG9pbnRlcjsgfQouYXJtIGlucHV0IHsgbWFyZ2luOiAwOyB3aWR0aDogMTZweDsgaGVpZ2h0OiAxNnB4OyB9Ci5jaGlwIHsgd2lkdGg6IDIycHg7IGhlaWdodDogNHB4OyBib3JkZXItcmFkaXVzOiAycHg7IGZsZXg6IG5vbmU7IH0KLmFybSAuaWQgeyBmb250LXdlaWdodDogNjUwOyBtaW4td2lkdGg6IDI2cHg7IH0KLmFybSAubm0geyBjb2xvcjogdmFyKC0tdGV4dC0yKTsgfQoucm93IHsgZGlzcGxheTogZmxleDsgZ2FwOiB2YXIoLS1zcGFjZS1zbSk7IH0KLnJvdyA+ICogeyBmbGV4OiAxOyB9CmJ1dHRvbiB7CiAgZm9udDogaW5oZXJpdDsgcGFkZGluZzogN3B4IDEwcHg7IGJvcmRlci1yYWRpdXM6IHZhcigtLXJhZGl1cyk7IGN1cnNvcjogcG9pbnRlcjsKICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1ib3JkZXIpOyBiYWNrZ3JvdW5kOiAjZmZmOyBjb2xvcjogdmFyKC0tdGV4dCk7IHdpZHRoOiAxMDAlOwogIG1hcmdpbi10b3A6IHZhcigtLXNwYWNlLXNtKTsKfQpidXR0b246aG92ZXI6bm90KDpkaXNhYmxlZCkgeyBiYWNrZ3JvdW5kOiAjZWVmMWYzOyB9CmJ1dHRvbi5wcmltYXJ5IHsgYmFja2dyb3VuZDogdmFyKC0tYWNjZW50KTsgYm9yZGVyLWNvbG9yOiB2YXIoLS1hY2NlbnQpOyBjb2xvcjogI2ZmZjsgZm9udC13ZWlnaHQ6IDYwMDsgfQpidXR0b24ucHJpbWFyeTpob3Zlcjpub3QoOmRpc2FibGVkKSB7IGJhY2tncm91bmQ6IHZhcigtLWFjY2VudC1ob3Zlcik7IH0KYnV0dG9uOmRpc2FibGVkIHsgb3BhY2l0eTogLjU7IGN1cnNvcjogbm90LWFsbG93ZWQ7IH0KOmZvY3VzLXZpc2libGUgeyBvdXRsaW5lOiAycHggc29saWQgdmFyKC0tYWNjZW50KTsgb3V0bGluZS1vZmZzZXQ6IDJweDsgfQouc21hbGwgeyBmb250LXNpemU6IDEycHg7IGNvbG9yOiB2YXIoLS10ZXh0LTIpOyBtYXJnaW4tdG9wOiB2YXIoLS1zcGFjZS14cyk7IH0KLmNoZWNrIHsgZGlzcGxheTogZmxleDsgYWxpZ24taXRlbXM6IGNlbnRlcjsgZ2FwOiA2cHg7IG1hcmdpbi10b3A6IHZhcigtLXNwYWNlLXNtKTsgY29sb3I6IHZhcigtLXRleHQtMik7IH0KI3N0YXR1cyB7IG1pbi1oZWlnaHQ6IDE4cHg7IGZvbnQtc2l6ZTogMTJweDsgY29sb3I6IHZhcigtLXRleHQtMik7IH0KI3N0YXR1cy5lcnIgeyBjb2xvcjogdmFyKC0tZGFuZ2VyKTsgfQojc3RhdHVzLmJ1c3k6OmJlZm9yZSB7IGNvbnRlbnQ6ICJcMjVDRiAgIjsgY29sb3I6IHZhcigtLWFjY2VudCk7IH0KdGFibGUgeyBib3JkZXItY29sbGFwc2U6IGNvbGxhcHNlOyB3aWR0aDogMTAwJTsgZm9udC12YXJpYW50LW51bWVyaWM6IHRhYnVsYXItbnVtczsgfQp0aCwgdGQgeyBwYWRkaW5nOiA0cHggM3B4OyB0ZXh0LWFsaWduOiByaWdodDsgYm9yZGVyLWJvdHRvbTogMXB4IHNvbGlkIHZhcigtLWJvcmRlcik7IGZvbnQtc2l6ZTogMTJweDsgfQp0aDpmaXJzdC1jaGlsZCwgdGQ6Zmlyc3QtY2hpbGQgeyB0ZXh0LWFsaWduOiBsZWZ0OyB9CnRoIHsgY29sb3I6IHZhcigtLXRleHQtMik7IGZvbnQtd2VpZ2h0OiA2MDA7IH0KdGQuYmVzdCB7IGJhY2tncm91bmQ6IHZhcigtLWJlc3QpOyBmb250LXdlaWdodDogNjUwOyB9CkBtZWRpYSAocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKSB7ICogeyB0cmFuc2l0aW9uOiBub25lICFpbXBvcnRhbnQ7IGFuaW1hdGlvbjogbm9uZSAhaW1wb3J0YW50OyB9IH0KPC9zdHlsZT4KPC9oZWFkPgo8Ym9keT4KPGgxPkZ1dHNhbCBzdHVkeSBleHBsb3JlcjwvaDE+Cgo8c2VjdGlvbiBhcmlhLWxhYmVsbGVkYnk9Imgtc2MiPgogIDxoMiBpZD0iaC1zYyI+U2NlbmFyaW88L2gyPgogIDxsYWJlbCBmb3I9InNjZW5hcmlvIiBjbGFzcz0ic21hbGwiIHN0eWxlPSJtYXJnaW46MCAwIDRweCI+UmVzdWx0cyBzaG93biBpbiB0aGUgZm91ciBwbG90czwvbGFiZWw+CiAgPHNlbGVjdCBpZD0ic2NlbmFyaW8iPjwvc2VsZWN0Pgo8L3NlY3Rpb24+Cgo8c2VjdGlvbiBhcmlhLWxhYmVsbGVkYnk9ImgtYXJtIj4KICA8aDIgaWQ9ImgtYXJtIj5Db250cm9sbGVyczwvaDI+CiAgPGRpdiBpZD0iYXJtcyI+PC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGFyaWEtbGFiZWxsZWRieT0iaC1tZXQiPgogIDxoMiBpZD0iaC1tZXQiPk1ldHJpY3MgKHNoYWRlZCA9IGJlc3Qgb2Ygc2VsZWN0aW9uKTwvaDI+CiAgPHRhYmxlIGlkPSJtZXRyaWNzIj48dGhlYWQ+PC90aGVhZD48dGJvZHk+PC90Ym9keT48L3RhYmxlPgogIDxkaXYgY2xhc3M9InNtYWxsIiBpZD0ibWV0Tm90ZSI+PC9kaXY+Cjwvc2VjdGlvbj4KCjxzZWN0aW9uIGFyaWEtbGFiZWxsZWRieT0iaC1hY3QiPgogIDxoMiBpZD0iaC1hY3QiPkFjdGlvbnM8L2gyPgogIDxidXR0b24gaWQ9ImJ0blJlbG9hZCI+UmVsb2FkIHNhdmVkIHJlc3VsdHM8L2J1dHRvbj4KICA8YnV0dG9uIGlkPSJidG5GaWdzIj5TaG93IHRoZSBzdHVkeSBmaWd1cmVzPC9idXR0b24+CiAgPGJ1dHRvbiBpZD0iYnRuRXhwb3J0Ij5FeHBvcnQgdGhlc2UgcGxvdHMmaGVsbGlwOzwvYnV0dG9uPgogIDxidXR0b24gaWQ9ImJ0bk9wZW4iPk9wZW4gZmlyc3Qgc2VsZWN0ZWQgbW9kZWwgaW4gU2ltdWxpbms8L2J1dHRvbj4KPC9zZWN0aW9uPgoKPHNlY3Rpb24gYXJpYS1sYWJlbGxlZGJ5PSJoLXJ1biI+CiAgPGgyIGlkPSJoLXJ1biI+UnVuIHRoZSBzdHVkeTwvaDI+CiAgPGxhYmVsIGZvcj0ibm1jIiBjbGFzcz0ic21hbGwiIHN0eWxlPSJtYXJnaW46MCAwIDRweCI+TW9udGUtQ2FybG8gc2FtcGxlcyAodXNlZCBvbmx5IGlmIG5vdCB5ZXQgc2F2ZWQsIG9yIHdoZW4gcmVjb21wdXRpbmcpPC9sYWJlbD4KICA8aW5wdXQgdHlwZT0ibnVtYmVyIiBpZD0ibm1jIiBtaW49IjAiIG1heD0iMjAwIiBzdGVwPSIxIiB2YWx1ZT0iMjAiPgogIDxsYWJlbCBjbGFzcz0iY2hlY2siPjxpbnB1dCB0eXBlPSJjaGVja2JveCIgaWQ9ImZvcmNlIj4gUmVjb21wdXRlIGV2ZXJ5dGhpbmcgKHJlYnVpbGRzIG1vZGVscywgc2xvdyk8L2xhYmVsPgogIDxidXR0b24gY2xhc3M9InByaW1hcnkiIGlkPSJidG5SdW4iPlJ1biBzdHVkeTwvYnV0dG9uPgogIDxkaXYgY2xhc3M9InNtYWxsIj5NQVRMQUIgaXMgYnVzeSB3aGlsZSBhIHN0dWR5IHJ1bnMgYW5kIGNhbm5vdCBiZSBjYW5jZWxsZWQgZnJvbSBoZXJlLiBQcmVzcyBDdHJsK0MgaW4gdGhlIENvbW1hbmQgV2luZG93IHRvIGFib3J0LjwvZGl2Pgo8L3NlY3Rpb24+Cgo8ZGl2IGlkPSJzdGF0dXMiIHJvbGU9InN0YXR1cyIgYXJpYS1saXZlPSJwb2xpdGUiPjwvZGl2PgoKPHNjcmlwdCB0eXBlPSJ0ZXh0L2phdmFzY3JpcHQiPgpsZXQgaGMgPSBudWxsOwpsZXQgc3RhdGUgPSB7IGhhczogZmFsc2UsIGFybXM6IFtdLCBuYW1lczogW10sIGNvbG9yczogW10sIHNjZW5hcmlvczogW10sIHNjZW5hcmlvOiAiIiwgc2VsZWN0ZWQ6IG5ldyBTZXQoKSwgYnVzeTogZmFsc2UgfTsKY29uc3Qgbm9ybSA9IHggPT4gKHggPT09IHVuZGVmaW5lZCB8fCB4ID09PSBudWxsKSA/IFtdIDogKEFycmF5LmlzQXJyYXkoeCkgPyB4IDogW3hdKTsKY29uc3QgJCA9IGlkID0+IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKGlkKTsKY29uc3QgQ09MUyA9IFsiSUFFIHYgKG0pIiwgIklBRSBcdTAzQzkgKHJhZCkiLCAiUGVhayBJIChBKSIsICJNaW4gVmIgKFYpIiwgIlRyYWN0aW9uIiwgInQ5MCAocykiXTsKCmZ1bmN0aW9uIHNldHVwKGh0bWxDb21wb25lbnQpIHsKICBoYyA9IGh0bWxDb21wb25lbnQ7CiAgaGMuYWRkRXZlbnRMaXN0ZW5lcigiSW5pdCIsIGZ1bmN0aW9uIChlKSB7IG9uSW5pdChlLkRhdGEpOyB9KTsKICBoYy5hZGRFdmVudExpc3RlbmVyKCJNZXRyaWNzIiwgZnVuY3Rpb24gKGUpIHsgcmVuZGVyTWV0cmljcyhlLkRhdGEpOyB9KTsKICBoYy5hZGRFdmVudExpc3RlbmVyKCJTdGF0dXMiLCBmdW5jdGlvbiAoZSkgeyBzZXRTdGF0dXMoZS5EYXRhLCAiIik7IH0pOwogIGhjLmFkZEV2ZW50TGlzdGVuZXIoIkJ1c3kiLCBmdW5jdGlvbiAoZSkgeyBzZXRCdXN5KHRydWUpOyBzZXRTdGF0dXMoZS5EYXRhLCAiYnVzeSIpOyB9KTsKICBoYy5hZGRFdmVudExpc3RlbmVyKCJEb25lIiwgZnVuY3Rpb24gKGUpIHsgc2V0QnVzeShmYWxzZSk7IHNldFN0YXR1cyhlLkRhdGEsICIiKTsgfSk7CiAgaGMuYWRkRXZlbnRMaXN0ZW5lcigiRXJyb3IiLCBmdW5jdGlvbiAoZSkgeyBzZXRCdXN5KGZhbHNlKTsgc2V0U3RhdHVzKGUuRGF0YSwgImVyciIpOyB9KTsKICBiaW5kKCk7CiAgaGMuc2VuZEV2ZW50VG9NQVRMQUIoIlJlYWR5IiwgIiIpOwp9CgpmdW5jdGlvbiBiaW5kKCkgewogICQoInNjZW5hcmlvIikuYWRkRXZlbnRMaXN0ZW5lcigiY2hhbmdlIiwgZnVuY3Rpb24gKCkgeyBzdGF0ZS5zY2VuYXJpbyA9IHRoaXMudmFsdWU7IHNlbmRTZWxlY3QoKTsgfSk7CiAgJCgiYnRuUmVsb2FkIikuYWRkRXZlbnRMaXN0ZW5lcigiY2xpY2siLCBmdW5jdGlvbiAoKSB7IGhjLnNlbmRFdmVudFRvTUFUTEFCKCJSZWxvYWQiLCAiIik7IH0pOwogICQoImJ0bkZpZ3MiKS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uICgpIHsgaGMuc2VuZEV2ZW50VG9NQVRMQUIoIlNob3dGaWd1cmVzIiwgIiIpOyB9KTsKICAkKCJidG5FeHBvcnQiKS5hZGRFdmVudExpc3RlbmVyKCJjbGljayIsIGZ1bmN0aW9uICgpIHsgaGMuc2VuZEV2ZW50VG9NQVRMQUIoIkV4cG9ydCIsICIiKTsgfSk7CiAgJCgiYnRuT3BlbiIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKCkgewogICAgY29uc3QgZmlyc3QgPSBzdGF0ZS5hcm1zLmZpbmQoYSA9PiBzdGF0ZS5zZWxlY3RlZC5oYXMoYSkpOwogICAgaWYgKCFmaXJzdCkgeyBzZXRTdGF0dXMoIlNlbGVjdCBhdCBsZWFzdCBvbmUgY29udHJvbGxlciBmaXJzdC4iLCAiZXJyIik7IHJldHVybjsgfQogICAgaGMuc2VuZEV2ZW50VG9NQVRMQUIoIk9wZW5Nb2RlbCIsIHsgYXJtOiBmaXJzdCwgc2NlbmFyaW86IHN0YXRlLnNjZW5hcmlvIH0pOwogIH0pOwogICQoImJ0blJ1biIpLmFkZEV2ZW50TGlzdGVuZXIoImNsaWNrIiwgZnVuY3Rpb24gKCkgewogICAgbGV0IG4gPSBwYXJzZUludCgkKCJubWMiKS52YWx1ZSwgMTApOwogICAgaWYgKCFpc0Zpbml0ZShuKSB8fCBuIDwgMCkgbiA9IDA7CiAgICBpZiAobiA+IDIwMCkgbiA9IDIwMDsKICAgICQoIm5tYyIpLnZhbHVlID0gbjsKICAgIGhjLnNlbmRFdmVudFRvTUFUTEFCKCJSdW5TdHVkeSIsIHsgbk1DOiBuLCBmb3JjZTogJCgiZm9yY2UiKS5jaGVja2VkIH0pOwogIH0pOwp9CgpmdW5jdGlvbiBvbkluaXQoZCkgewogIHN0YXRlLmhhcyA9ICEhZC5oYXM7CiAgc3RhdGUuYXJtcyA9IG5vcm0oZC5hcm1zKTsKICBzdGF0ZS5uYW1lcyA9IG5vcm0oZC5uYW1lcyk7CiAgc3RhdGUuY29sb3JzID0gbm9ybShkLmNvbG9ycyk7CiAgc3RhdGUuc2NlbmFyaW9zID0gbm9ybShkLnNjZW5hcmlvcyk7CiAgaWYgKCFzdGF0ZS5zY2VuYXJpbyB8fCBzdGF0ZS5zY2VuYXJpb3MuaW5kZXhPZihzdGF0ZS5zY2VuYXJpbykgPCAwKSB7CiAgICBzdGF0ZS5zY2VuYXJpbyA9IHN0YXRlLnNjZW5hcmlvcy5pbmRleE9mKCJzaGFycF90dXJuIikgPj0gMCA/ICJzaGFycF90dXJuIiA6IChzdGF0ZS5zY2VuYXJpb3NbMF0gfHwgIiIpOwogIH0KICBpZiAoc3RhdGUuc2VsZWN0ZWQuc2l6ZSA9PT0gMCkgc3RhdGUuYXJtcy5mb3JFYWNoKGEgPT4gc3RhdGUuc2VsZWN0ZWQuYWRkKGEpKTsKICBzdGF0ZS5zZWxlY3RlZCA9IG5ldyBTZXQoc3RhdGUuYXJtcy5maWx0ZXIoYSA9PiBzdGF0ZS5zZWxlY3RlZC5oYXMoYSkpKTsKCiAgY29uc3Qgc2VsID0gJCgic2NlbmFyaW8iKTsKICBzZWwuaW5uZXJIVE1MID0gIiI7CiAgc3RhdGUuc2NlbmFyaW9zLmZvckVhY2gocyA9PiB7CiAgICBjb25zdCBvID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgib3B0aW9uIik7CiAgICBvLnZhbHVlID0gczsgby50ZXh0Q29udGVudCA9IHMucmVwbGFjZSgvXy9nLCAiICIpOwogICAgc2VsLmFwcGVuZENoaWxkKG8pOwogIH0pOwogIHNlbC52YWx1ZSA9IHN0YXRlLnNjZW5hcmlvOwoKICBjb25zdCBib3ggPSAkKCJhcm1zIik7CiAgYm94LmlubmVySFRNTCA9ICIiOwogIHN0YXRlLmFybXMuZm9yRWFjaCgoYSwgaSkgPT4gewogICAgY29uc3QgbCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoImxhYmVsIik7CiAgICBsLmNsYXNzTmFtZSA9ICJhcm0iOwogICAgY29uc3QgY2IgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJpbnB1dCIpOwogICAgY2IudHlwZSA9ICJjaGVja2JveCI7IGNiLmNoZWNrZWQgPSBzdGF0ZS5zZWxlY3RlZC5oYXMoYSk7CiAgICBjYi5hZGRFdmVudExpc3RlbmVyKCJjaGFuZ2UiLCBmdW5jdGlvbiAoKSB7CiAgICAgIGlmIChjYi5jaGVja2VkKSBzdGF0ZS5zZWxlY3RlZC5hZGQoYSk7IGVsc2Ugc3RhdGUuc2VsZWN0ZWQuZGVsZXRlKGEpOwogICAgICBzZW5kU2VsZWN0KCk7CiAgICB9KTsKICAgIGNvbnN0IGNoaXAgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJzcGFuIik7CiAgICBjaGlwLmNsYXNzTmFtZSA9ICJjaGlwIjsgY2hpcC5zdHlsZS5iYWNrZ3JvdW5kID0gc3RhdGUuY29sb3JzW2ldIHx8ICIjNTU1IjsKICAgIGNvbnN0IGlkID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgic3BhbiIpOyBpZC5jbGFzc05hbWUgPSAiaWQiOyBpZC50ZXh0Q29udGVudCA9IGE7CiAgICBjb25zdCBubSA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInNwYW4iKTsgbm0uY2xhc3NOYW1lID0gIm5tIjsgbm0udGV4dENvbnRlbnQgPSBzdGF0ZS5uYW1lc1tpXSB8fCAiIjsKICAgIGwuYXBwZW5kKGNiLCBjaGlwLCBpZCwgbm0pOwogICAgYm94LmFwcGVuZENoaWxkKGwpOwogIH0pOwogIHNldFN0YXR1cyhzdGF0ZS5oYXMgPyAiIiA6ICJObyBzYXZlZCByZXN1bHRzIHlldC4gUHJlc3MgUnVuIHN0dWR5LiIsIHN0YXRlLmhhcyA/ICIiIDogImVyciIpOwogIHNlbmRTZWxlY3QoKTsKfQoKZnVuY3Rpb24gc2VuZFNlbGVjdCgpIHsKICBjb25zdCBhcm1zID0gc3RhdGUuYXJtcy5maWx0ZXIoYSA9PiBzdGF0ZS5zZWxlY3RlZC5oYXMoYSkpLmpvaW4oIiwiKTsKICBoYy5zZW5kRXZlbnRUb01BVExBQigiU2VsZWN0IiwgeyBzY2VuYXJpbzogc3RhdGUuc2NlbmFyaW8sIGFybXM6IGFybXMgfSk7Cn0KCmZ1bmN0aW9uIHJlbmRlck1ldHJpY3MoZCkgewogIGNvbnN0IGhlYWQgPSAkKCJtZXRyaWNzIikudEJvZGllc1swXSwgdGggPSAkKCJtZXRyaWNzIikudEhlYWQ7CiAgdGguaW5uZXJIVE1MID0gIiI7IGhlYWQuaW5uZXJIVE1MID0gIiI7CiAgY29uc3Qgcm93cyA9IG5vcm0oZC5yb3dzKTsKICBpZiAocm93cy5sZW5ndGggPT09IDApIHsgJCgibWV0Tm90ZSIpLnRleHRDb250ZW50ID0gc3RhdGUuaGFzID8gIk5vIGNvbnRyb2xsZXIgc2VsZWN0ZWQuIiA6ICIiOyByZXR1cm47IH0KICBjb25zdCB0ciA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoInRyIik7CiAgY29uc3QgaDAgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJ0aCIpOyBoMC50ZXh0Q29udGVudCA9ICJBcm0iOyB0ci5hcHBlbmRDaGlsZChoMCk7CiAgQ09MUy5mb3JFYWNoKGMgPT4geyBjb25zdCB0ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgidGgiKTsgdC50ZXh0Q29udGVudCA9IGM7IHRyLmFwcGVuZENoaWxkKHQpOyB9KTsKICB0aC5hcHBlbmRDaGlsZCh0cik7CiAgcm93cy5mb3JFYWNoKHIgPT4gewogICAgY29uc3Qgcm93ID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgidHIiKTsKICAgIGNvbnN0IGMwID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgidGQiKTsgYzAudGV4dENvbnRlbnQgPSByLmFybTsgcm93LmFwcGVuZENoaWxkKGMwKTsKICAgIGNvbnN0IGNlbGxzID0gbm9ybShyLmNlbGxzKSwgYmVzdCA9IG5vcm0oci5iZXN0KTsKICAgIGNlbGxzLmZvckVhY2goKHYsIGopID0+IHsKICAgICAgY29uc3QgdGQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KCJ0ZCIpOyB0ZC50ZXh0Q29udGVudCA9IHY7CiAgICAgIGlmIChiZXN0W2pdID09PSAxKSB0ZC5jbGFzc05hbWUgPSAiYmVzdCI7CiAgICAgIHJvdy5hcHBlbmRDaGlsZCh0ZCk7CiAgICB9KTsKICAgIGhlYWQuYXBwZW5kQ2hpbGQocm93KTsKICB9KTsKICAkKCJtZXROb3RlIikudGV4dENvbnRlbnQgPSAiTWV0cmljcyBhcmUgZm9yIHRoZSBub21pbmFsIHJ1biBvZiB0aGlzIHNjZW5hcmlvLiBBbGwgcGFyYW1ldGVycyBpbiB0aGUgc3R1ZHkgYXJlIGFzc3VtZWQsIG5vdCBtZWFzdXJlZC4iOwp9CgpmdW5jdGlvbiBzZXRTdGF0dXMobXNnLCBjbHMpIHsKICBjb25zdCBzID0gJCgic3RhdHVzIik7IHMudGV4dENvbnRlbnQgPSBtc2cgfHwgIiI7IHMuY2xhc3NOYW1lID0gY2xzIHx8ICIiOwp9CmZ1bmN0aW9uIHNldEJ1c3koYikgewogIHN0YXRlLmJ1c3kgPSBiOwogIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoImJ1dHRvbiIpLmZvckVhY2goeCA9PiB7IHguZGlzYWJsZWQgPSBiOyB9KTsKfQo8L3NjcmlwdD4KPC9ib2R5Pgo8L2h0bWw+Cg==">Download</a></h2><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Futsal study explorer&lt;/title&gt;
+&lt;style&gt;
+:root {
+  --bg: #f4f6f7;
+  --surface: #ffffff;
+  --border: #d5dbe0;
+  --text: #1c2228;
+  --text-2: #46515b;
+  --accent: #0f6b73;
+  --accent-hover: #0b5258;
+  --best: #e3f2f3;
+  --danger: #a12626;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 14px; --space-lg: 20px;
+  --radius: 6px;
+  --font: &quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Helvetica Neue&quot;, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--bg); color: var(--text); font-family: var(--font);
+  font-size: 13px; line-height: 1.4; padding: var(--space-md);
+  overflow-y: auto;
+}
+h1 { font-size: 16px; margin: 0 0 var(--space-md); font-weight: 650; }
+section {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: var(--space-md); margin-bottom: var(--space-md);
+}
+h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2);
+     margin: 0 0 var(--space-sm); font-weight: 650; }
+label { display: block; }
+select, input[type=&quot;number&quot;] {
+  width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: var(--radius);
+  background: #fff; color: var(--text); font: inherit;
+}
+.arm { display: flex; align-items: center; gap: var(--space-sm); padding: 3px 0; cursor: pointer; }
+.arm input { margin: 0; width: 16px; height: 16px; }
+.chip { width: 22px; height: 4px; border-radius: 2px; flex: none; }
+.arm .id { font-weight: 650; min-width: 26px; }
+.arm .nm { color: var(--text-2); }
+.row { display: flex; gap: var(--space-sm); }
+.row &gt; * { flex: 1; }
+button {
+  font: inherit; padding: 7px 10px; border-radius: var(--radius); cursor: pointer;
+  border: 1px solid var(--border); background: #fff; color: var(--text); width: 100%;
+  margin-top: var(--space-sm);
+}
+button:hover:not(:disabled) { background: #eef1f3; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.small { font-size: 12px; color: var(--text-2); margin-top: var(--space-xs); }
+.check { display: flex; align-items: center; gap: 6px; margin-top: var(--space-sm); color: var(--text-2); }
+#status { min-height: 18px; font-size: 12px; color: var(--text-2); }
+#status.err { color: var(--danger); }
+#status.busy::before { content: &quot;\25CF  &quot;; color: var(--accent); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: 4px 3px; text-align: right; border-bottom: 1px solid var(--border); font-size: 12px; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 600; }
+td.best { background: var(--best); font-weight: 650; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Futsal study explorer&lt;/h1&gt;
+
+&lt;section aria-labelledby=&quot;h-sc&quot;&gt;
+  &lt;h2 id=&quot;h-sc&quot;&gt;Scenario&lt;/h2&gt;
+  &lt;label for=&quot;scenario&quot; class=&quot;small&quot; style=&quot;margin:0 0 4px&quot;&gt;Results shown in the four plots&lt;/label&gt;
+  &lt;select id=&quot;scenario&quot;&gt;&lt;/select&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-arm&quot;&gt;
+  &lt;h2 id=&quot;h-arm&quot;&gt;Controllers&lt;/h2&gt;
+  &lt;div id=&quot;arms&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-met&quot;&gt;
+  &lt;h2 id=&quot;h-met&quot;&gt;Metrics (shaded = best of selection)&lt;/h2&gt;
+  &lt;table id=&quot;metrics&quot;&gt;&lt;thead&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;/tbody&gt;&lt;/table&gt;
+  &lt;div class=&quot;small&quot; id=&quot;metNote&quot;&gt;&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-act&quot;&gt;
+  &lt;h2 id=&quot;h-act&quot;&gt;Actions&lt;/h2&gt;
+  &lt;button id=&quot;btnReload&quot;&gt;Reload saved results&lt;/button&gt;
+  &lt;button id=&quot;btnFigs&quot;&gt;Show the study figures&lt;/button&gt;
+  &lt;button id=&quot;btnExport&quot;&gt;Export these plots&amp;hellip;&lt;/button&gt;
+  &lt;button id=&quot;btnOpen&quot;&gt;Open first selected model in Simulink&lt;/button&gt;
+&lt;/section&gt;
+
+&lt;section aria-labelledby=&quot;h-run&quot;&gt;
+  &lt;h2 id=&quot;h-run&quot;&gt;Run the study&lt;/h2&gt;
+  &lt;label for=&quot;nmc&quot; class=&quot;small&quot; style=&quot;margin:0 0 4px&quot;&gt;Monte-Carlo samples (used only if not yet saved, or when recomputing)&lt;/label&gt;
+  &lt;input type=&quot;number&quot; id=&quot;nmc&quot; min=&quot;0&quot; max=&quot;200&quot; step=&quot;1&quot; value=&quot;20&quot;&gt;
+  &lt;label class=&quot;check&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;force&quot;&gt; Recompute everything (rebuilds models, slow)&lt;/label&gt;
+  &lt;button class=&quot;primary&quot; id=&quot;btnRun&quot;&gt;Run study&lt;/button&gt;
+  &lt;div class=&quot;small&quot;&gt;MATLAB is busy while a study runs and cannot be cancelled from here. Press Ctrl+C in the Command Window to abort.&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;div id=&quot;status&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;script type=&quot;text/javascript&quot;&gt;
+let hc = null;
+let state = { has: false, arms: [], names: [], colors: [], scenarios: [], scenario: &quot;&quot;, selected: new Set(), busy: false };
+const norm = x =&gt; (x === undefined || x === null) ? [] : (Array.isArray(x) ? x : [x]);
+const $ = id =&gt; document.getElementById(id);
+const COLS = [&quot;IAE v (m)&quot;, &quot;IAE \u03C9 (rad)&quot;, &quot;Peak I (A)&quot;, &quot;Min Vb (V)&quot;, &quot;Traction&quot;, &quot;t90 (s)&quot;];
+
+function setup(htmlComponent) {
+  hc = htmlComponent;
+  hc.addEventListener(&quot;Init&quot;, function (e) { onInit(e.Data); });
+  hc.addEventListener(&quot;Metrics&quot;, function (e) { renderMetrics(e.Data); });
+  hc.addEventListener(&quot;Status&quot;, function (e) { setStatus(e.Data, &quot;&quot;); });
+  hc.addEventListener(&quot;Busy&quot;, function (e) { setBusy(true); setStatus(e.Data, &quot;busy&quot;); });
+  hc.addEventListener(&quot;Done&quot;, function (e) { setBusy(false); setStatus(e.Data, &quot;&quot;); });
+  hc.addEventListener(&quot;Error&quot;, function (e) { setBusy(false); setStatus(e.Data, &quot;err&quot;); });
+  bind();
+  hc.sendEventToMATLAB(&quot;Ready&quot;, &quot;&quot;);
+}
+
+function bind() {
+  $(&quot;scenario&quot;).addEventListener(&quot;change&quot;, function () { state.scenario = this.value; sendSelect(); });
+  $(&quot;btnReload&quot;).addEventListener(&quot;click&quot;, function () { hc.sendEventToMATLAB(&quot;Reload&quot;, &quot;&quot;); });
+  $(&quot;btnFigs&quot;).addEventListener(&quot;click&quot;, function () { hc.sendEventToMATLAB(&quot;ShowFigures&quot;, &quot;&quot;); });
+  $(&quot;btnExport&quot;).addEventListener(&quot;click&quot;, function () { hc.sendEventToMATLAB(&quot;Export&quot;, &quot;&quot;); });
+  $(&quot;btnOpen&quot;).addEventListener(&quot;click&quot;, function () {
+    const first = state.arms.find(a =&gt; state.selected.has(a));
+    if (!first) { setStatus(&quot;Select at least one controller first.&quot;, &quot;err&quot;); return; }
+    hc.sendEventToMATLAB(&quot;OpenModel&quot;, { arm: first, scenario: state.scenario });
+  });
+  $(&quot;btnRun&quot;).addEventListener(&quot;click&quot;, function () {
+    let n = parseInt($(&quot;nmc&quot;).value, 10);
+    if (!isFinite(n) || n &lt; 0) n = 0;
+    if (n &gt; 200) n = 200;
+    $(&quot;nmc&quot;).value = n;
+    hc.sendEventToMATLAB(&quot;RunStudy&quot;, { nMC: n, force: $(&quot;force&quot;).checked });
+  });
+}
+
+function onInit(d) {
+  state.has = !!d.has;
+  state.arms = norm(d.arms);
+  state.names = norm(d.names);
+  state.colors = norm(d.colors);
+  state.scenarios = norm(d.scenarios);
+  if (!state.scenario || state.scenarios.indexOf(state.scenario) &lt; 0) {
+    state.scenario = state.scenarios.indexOf(&quot;sharp_turn&quot;) &gt;= 0 ? &quot;sharp_turn&quot; : (state.scenarios[0] || &quot;&quot;);
+  }
+  if (state.selected.size === 0) state.arms.forEach(a =&gt; state.selected.add(a));
+  state.selected = new Set(state.arms.filter(a =&gt; state.selected.has(a)));
+
+  const sel = $(&quot;scenario&quot;);
+  sel.innerHTML = &quot;&quot;;
+  state.scenarios.forEach(s =&gt; {
+    const o = document.createElement(&quot;option&quot;);
+    o.value = s; o.textContent = s.replace(/_/g, &quot; &quot;);
+    sel.appendChild(o);
+  });
+  sel.value = state.scenario;
+
+  const box = $(&quot;arms&quot;);
+  box.innerHTML = &quot;&quot;;
+  state.arms.forEach((a, i) =&gt; {
+    const l = document.createElement(&quot;label&quot;);
+    l.className = &quot;arm&quot;;
+    const cb = document.createElement(&quot;input&quot;);
+    cb.type = &quot;checkbox&quot;; cb.checked = state.selected.has(a);
+    cb.addEventListener(&quot;change&quot;, function () {
+      if (cb.checked) state.selected.add(a); else state.selected.delete(a);
+      sendSelect();
+    });
+    const chip = document.createElement(&quot;span&quot;);
+    chip.className = &quot;chip&quot;; chip.style.background = state.colors[i] || &quot;#555&quot;;
+    const id = document.createElement(&quot;span&quot;); id.className = &quot;id&quot;; id.textContent = a;
+    const nm = document.createElement(&quot;span&quot;); nm.className = &quot;nm&quot;; nm.textContent = state.names[i] || &quot;&quot;;
+    l.append(cb, chip, id, nm);
+    box.appendChild(l);
+  });
+  setStatus(state.has ? &quot;&quot; : &quot;No saved results yet. Press Run study.&quot;, state.has ? &quot;&quot; : &quot;err&quot;);
+  sendSelect();
+}
+
+function sendSelect() {
+  const arms = state.arms.filter(a =&gt; state.selected.has(a)).join(&quot;,&quot;);
+  hc.sendEventToMATLAB(&quot;Select&quot;, { scenario: state.scenario, arms: arms });
+}
+
+function renderMetrics(d) {
+  const head = $(&quot;metrics&quot;).tBodies[0], th = $(&quot;metrics&quot;).tHead;
+  th.innerHTML = &quot;&quot;; head.innerHTML = &quot;&quot;;
+  const rows = norm(d.rows);
+  if (rows.length === 0) { $(&quot;metNote&quot;).textContent = state.has ? &quot;No controller selected.&quot; : &quot;&quot;; return; }
+  const tr = document.createElement(&quot;tr&quot;);
+  const h0 = document.createElement(&quot;th&quot;); h0.textContent = &quot;Arm&quot;; tr.appendChild(h0);
+  COLS.forEach(c =&gt; { const t = document.createElement(&quot;th&quot;); t.textContent = c; tr.appendChild(t); });
+  th.appendChild(tr);
+  rows.forEach(r =&gt; {
+    const row = document.createElement(&quot;tr&quot;);
+    const c0 = document.createElement(&quot;td&quot;); c0.textContent = r.arm; row.appendChild(c0);
+    const cells = norm(r.cells), best = norm(r.best);
+    cells.forEach((v, j) =&gt; {
+      const td = document.createElement(&quot;td&quot;); td.textContent = v;
+      if (best[j] === 1) td.className = &quot;best&quot;;
+      row.appendChild(td);
+    });
+    head.appendChild(row);
+  });
+  $(&quot;metNote&quot;).textContent = &quot;Metrics are for the nominal run of this scenario. All parameters in the study are assumed, not measured.&quot;;
+}
+
+function setStatus(msg, cls) {
+  const s = $(&quot;status&quot;); s.textContent = msg || &quot;&quot;; s.className = cls || &quot;&quot;;
+}
+function setBusy(b) {
+  state.busy = b;
+  document.querySelectorAll(&quot;button&quot;).forEach(x =&gt; { x.disabled = b; });
+}
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre></main></body></html>
