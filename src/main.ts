@@ -83,7 +83,7 @@ if (upgradedSections.length && !window.matchMedia('(prefers-reduced-motion: redu
 }
 
 // Expandable technical scope & project details drawers
-$$<HTMLButtonElement>('.cap-toggle, .proj-detail-btn').forEach((btn) => {
+$$<HTMLButtonElement>('.cap-toggle, .proj-detail-btn:not(.proj-more-btn)').forEach((btn) => {
   const targetId = btn.getAttribute('aria-controls');
   const panel = targetId ? document.getElementById(targetId) : null;
   if (!panel) return;
@@ -110,3 +110,42 @@ copyBtn?.addEventListener('click', async () => {
   }
 });
 
+
+// Show or hide the additional projects
+const moreBtn = document.querySelector<HTMLButtonElement>('.proj-more-btn');
+const moreList = document.getElementById('more-projects');
+moreBtn?.addEventListener('click', () => {
+  if (!moreList) return;
+  const open = moreList.hidden;
+  moreList.hidden = !open;
+  moreBtn.setAttribute('aria-expanded', String(open));
+  moreBtn.textContent = open ? 'Show fewer projects' : 'Show 7 more projects';
+  if (!open) moreBtn.scrollIntoView({ block: 'center' });
+});
+
+
+// Photo and video viewer
+const viewer = document.querySelector<HTMLDialogElement>('#media-viewer');
+const viewerBody = viewer?.querySelector<HTMLElement>('.media-viewer__body');
+document.querySelectorAll<HTMLButtonElement>('[data-gallery]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    if (!viewer || !viewerBody) return;
+    const title = btn.dataset.title ?? '';
+    viewer.querySelector('h3')!.textContent = title;
+    viewerBody.replaceChildren(...(btn.dataset.gallery ?? '').split('|').map((src, i) => {
+      if (src.endsWith('.mp4')) {
+        const video = document.createElement('video');
+        video.src = src; video.controls = true; video.playsInline = true; video.preload = 'metadata';
+        return video;
+      }
+      const img = document.createElement('img');
+      img.src = src; img.alt = `${title}, picture ${i + 1}`;
+      return img;
+    }));
+    viewer.showModal();
+    viewerBody.scrollTop = 0;
+  });
+});
+viewer?.querySelector('[data-close]')?.addEventListener('click', () => viewer.close());
+viewer?.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+viewer?.addEventListener('close', () => viewerBody?.replaceChildren());

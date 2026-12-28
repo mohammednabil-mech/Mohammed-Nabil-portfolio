@@ -36,6 +36,7 @@
 
   <main id="main">
     <section class="hero" id="top">
+      <div class="hero__stage">
       <div class="wrap hero__in">
         <div class="hero__copy">
           <p class="hero__eyebrow">Mechatronics Engineer</p>
@@ -46,6 +47,7 @@
             <a class="btn btn--ghost" href="cv/Mohammed Nabil_CV.pdf" data-cv>Download CV</a>
           </div>
         </div>
+      </div>
       </div>
 
       <div class="facts">
@@ -70,7 +72,7 @@
             <div class="about__panel">
               <div class="about__portrait-wrap" data-reveal>
                 <div class="about__portrait-frame">
-                  <img src="/assets/images/profile/Professional Cutout Portrait.png" alt="Mohammed Nabil" loading="lazy" width="300" height="300" onerror="this.style.display='none'" />
+                  <img src="/media/photos/profile-portrait.png" alt="Mohammed Nabil" loading="lazy" width="300" height="300" onerror="this.style.display='none'" />
                 </div>
               </div>
               <div class="about__panel-top">
@@ -109,7 +111,7 @@
           <div class="about__content">
             <div class="about__narrative" data-reveal>
               <p class="about__lead">I am a seventh-semester Mechatronics Engineering student at the University of Engineering and Technology (UET), Peshawar, driven by the integration of mechanical engineering, electronics, programming, and intelligent systems.</p>
-              <p>My academic and competition work centers on building practical systems that bridge physical hardware and real-time computation—including autonomous line-following robots with closed-loop control, an in-pipe gas pipeline inspection robot, and an interactive 6-DOF robotic arm simulator.</p>
+              <p>My academic and competition work centers on building practical systems that bridge physical hardware and real-time computation—including autonomous line-following robots with closed-loop control, a markerless intelligent stroboscope in development, and an interactive 6-DOF robotic arm simulator.</p>
             </div>
 
             <div class="about__interests" data-reveal>
@@ -183,6 +185,10 @@
               <li>C++</li>
               <li>TypeScript</li>
               <li>Three.js</li>
+              <li>Python</li>
+              <li>ROS 2 &amp; Gazebo</li>
+              <li>MATLAB &amp; Simulink</li>
+              <li>Git &amp; GitHub</li>
             </ul>
             <button class="cap-toggle" type="button" aria-expanded="false" aria-controls="cap-detail-1">
               <span>Application scope</span>
@@ -205,6 +211,9 @@
               <li>Control systems</li>
               <li>PD control</li>
               <li>Closed-loop control</li>
+              <li>PID control</li>
+              <li>Fuzzy logic control</li>
+              <li>Sensor fusion</li>
             </ul>
             <button class="cap-toggle" type="button" aria-expanded="false" aria-controls="cap-detail-2">
               <span>Application scope</span>
@@ -227,6 +236,10 @@
               <li>Embedded control algorithms</li>
               <li>Sensor acquisition</li>
               <li>Deterministic logic</li>
+              <li>Arduino</li>
+              <li>ESP32 / ESP8266</li>
+              <li>MQTT</li>
+              <li>Firebase</li>
             </ul>
             <button class="cap-toggle" type="button" aria-expanded="false" aria-controls="cap-detail-3">
               <span>Application scope</span>
@@ -249,13 +262,16 @@
               <li>Autonomous line-following robots</li>
               <li>Sensor-based navigation</li>
               <li>Real-time control logic</li>
+              <li>SolidWorks</li>
+              <li>Proteus</li>
+              <li>KiCad</li>
             </ul>
             <button class="cap-toggle" type="button" aria-expanded="false" aria-controls="cap-detail-4">
               <span>Application scope</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
             </button>
             <div class="cap-drawer" id="cap-detail-4" hidden>
-              <p>Full-system mechanical and electronic integration spanning autonomous ground robots and semi-autonomous pipeline platforms.</p>
+              <p>Full-system mechanical and electronic integration on autonomous ground robots.</p>
             </div>
           </article>
         </div>
@@ -275,8 +291,8 @@
         <div class="proj-layout">
           <article class="proj-card proj-card--featured" data-reveal>
             <div class="proj-card__media">
-              <img src="./projects/six-dof-arm-simulator.jpg" alt="Markerless Multi-Object Intelligent Stroboscope using ESP32-S3 and Edge AI" loading="lazy" width="1408" height="792" />
-              <span class="proj-card__badge">PRJ-01 // Featured FYP</span>
+              <img src="./media/covers/stroboscope.jpg" alt="Concept render of a camera stroboscope flashing LEDs at a spinning fan and a gear" loading="lazy" width="1408" height="792" />
+              <span class="proj-card__badge">PRJ-01 // FYP Concept</span>
             </div>
             <div class="proj-card__body">
               <div class="proj-card__meta">
@@ -312,16 +328,60 @@
             </div>
           </article>
 
+          <article class="proj-card proj-card--featured" data-reveal>
+            <div class="proj-card__media">
+              <img src="./media/covers/cs113-workcell-gazebo.jpg" alt="Gazebo simulation of a 5-DOF robotic arm on a table with a bin, a barrier and six objects" loading="lazy" width="1408" height="792" />
+              <span class="proj-card__badge">PRJ-02 // ROS 2</span>
+            </div>
+            <div class="proj-card__body">
+              <div class="proj-card__meta">
+                <span>ROS 2 &amp; Gazebo</span>
+                <span>Simulation</span>
+              </div>
+              <h3>Robotic Arm Workcell: Ten Self-Checking Tasks</h3>
+              <p>I built a workcell in Gazebo and RViz2 around the CS-113 5-DOF arm, with ten pick, sort, stack and path tasks that check their own results. All ten passed in one full run. The arm design is by the CS-113 team.</p>
+              <ul class="proj-tech">
+                <li>ROS 2 Jazzy</li>
+                <li>Gazebo Harmonic</li>
+                <li>RViz2</li>
+                <li>SolidWorks</li>
+              </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="ROS 2 workcell, all ten tasks (4x speed)" data-gallery="media/videos/ros2-workcell-demo.mp4">Video</button></div>
+            </div>
+          </article>
+
+          <article class="proj-card proj-card--featured" data-reveal>
+            <div class="proj-card__media">
+              <img src="./media/covers/robot-futsal.jpg" alt="Computer-generated cutaway of the four-wheeled robot futsal prototype" loading="lazy" width="1408" height="792" />
+              <span class="proj-card__badge">PRJ-03 // CG Render</span>
+            </div>
+            <div class="proj-card__body">
+              <div class="proj-card__meta">
+                <span>Fuzzy Logic Control</span>
+                <span>Simulation Study</span>
+              </div>
+              <h3>Robot Futsal: Five Motion Controllers Compared</h3>
+              <p>With Abdul Haleem, I compared open-loop, PID, fuzzy PI and two hybrid controllers for a differential-drive robot in MATLAB/Simulink, over six manoeuvres and a Monte Carlo test. We recommended PID with a fixed slew-rate limiter for general use. The model parameters are assumed and not yet validated on the robot.</p>
+              <ul class="proj-tech">
+                <li>MATLAB</li>
+                <li>Simulink</li>
+                <li>Fuzzy Control</li>
+                <li>PID</li>
+                <li>ESP32</li>
+              </ul>
+              <div class="media-links"><a class="media-btn" href="media/reports/robot-futsal-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+            </div>
+          </article>
+
           <div class="proj-pair">
             <article class="proj-card" data-reveal>
               <div class="proj-card__media">
-                <img src="./projects/six-dof-arm-simulator.jpg" alt="6-DOF articulated robotic arm simulator on a dark 3D coordinate grid" loading="lazy" width="1408" height="792" />
-                <span class="proj-card__badge">PRJ-02 // Simulation</span>
+                <img src="./media/covers/six-dof-arm-simulator.jpg" alt="6-DOF articulated robotic arm simulator on a dark 3D coordinate grid" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-04 // Simulation</span>
               </div>
               <div class="proj-card__body">
                 <div class="proj-card__meta">
                   <span>3D Simulation</span>
-                  <span>Case study coming</span>
                 </div>
                 <h3>6-DOF Robotic Arm Simulator</h3>
                 <p>An interactive six-degree-of-freedom arm simulator built with TypeScript and Three.js.</p>
@@ -340,7 +400,6 @@
                   <dl>
                     <div><dt>Stack</dt><dd>TypeScript and Three.js interactive rendering</dd></div>
                     <div><dt>Focus</dt><dd>Six-degree-of-freedom articulated arm motion modeling</dd></div>
-                    <div><dt>Status</dt><dd>Case study coming</dd></div>
                   </dl>
                 </div>
               </div>
@@ -348,13 +407,12 @@
 
             <article class="proj-card" data-reveal>
               <div class="proj-card__media">
-                <img src="./projects/autonomous-line-follower.jpg" alt="High-speed autonomous line-following robot chassis over an illuminated orange track line" loading="lazy" width="1408" height="792" />
-                <span class="proj-card__badge">PRJ-03 // Autonomous</span>
+                <img src="./media/covers/line-follower-photo.jpg" alt="The line-following payload delivery robot" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-05 // Photo</span>
               </div>
               <div class="proj-card__body">
                 <div class="proj-card__meta">
                   <span>Mechatronics System Design</span>
-                  <span>Case study coming</span>
                 </div>
                 <h3>Autonomous Line-Following Delivery Robot</h3>
                 <p>Design and development of a high-speed line follower with intelligent payload interaction and precision closed-loop control, for Mechatronics System Design. Written up as an 11-page paper with Abdul Haleem.</p>
@@ -363,6 +421,7 @@
                   <li>Embedded C++</li>
                   <li>Payload Interaction</li>
                 </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Line-following delivery robot" data-gallery="media/photos/line-follower-1.jpg|media/photos/line-follower-2.jpg|media/photos/line-follower-3.jpg">Photos</button><button class="media-btn" type="button" data-title="Line-following delivery robot" data-gallery="media/videos/line-follower-run-1.mp4|media/videos/line-follower-run-2.mp4">Videos</button><a class="media-btn" href="media/reports/line-follower-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
                 <div class="proj-card__actions">
                   <button class="proj-detail-btn" type="button" aria-expanded="false" aria-controls="proj-brief-3">
                     <span>Project details</span>
@@ -373,12 +432,164 @@
                   <dl>
                     <div><dt>Coursework</dt><dd>Mechatronics System Design</dd></div>
                     <div><dt>Documentation</dt><dd>11-page technical paper co-authored with Abdul Haleem</dd></div>
-                    <div><dt>Status</dt><dd>Case study coming</dd></div>
                   </dl>
                 </div>
               </div>
             </article>
           </div>
+
+          <div class="proj-pair" id="more-projects" hidden>
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/waste-robot-photo.jpg" alt="The waste collection robot with its gripper arm and pink wheels" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-06 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Competition Robot</span>
+                  <span>1st Place, SDC 2026</span>
+                </div>
+                <h3>Waste Collection &amp; Sorting Robot</h3>
+                <p>Remotely operated robot built by team Robo Rangers 2.0. It negotiated 10–18 cm pathways, slopes and sand with zero violations and zero spillage.</p>
+                <ul class="proj-tech">
+                  <li>Remote Operation</li>
+                  <li>Waste Sorting</li>
+                  <li>Mechanical Design</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Waste robot" data-gallery="media/photos/waste-robot-1.jpg">Photo</button></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/smart-home-photo.jpg" alt="The smart home model house" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-07 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>IoT</span>
+                  <span>2026</span>
+                </div>
+                <h3>IoT-Based Smart Home Automation System</h3>
+                <p>ESP32-based home automation with a control screen for lights, doors and gates, using IR sensors and a buzzer.</p>
+                <ul class="proj-tech">
+                  <li>ESP32</li>
+                  <li>GUI Control</li>
+                  <li>IR Sensors</li>
+                  <li>Buzzer</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Smart home" data-gallery="media/photos/smart-home-1.jpg">Photo</button><button class="media-btn" type="button" data-title="Smart home" data-gallery="media/videos/smart-home-demo.mp4">Video</button><a class="media-btn" href="media/reports/smart-home-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/solar-tracker-photo.jpg" alt="The solar tracker prototype with its panel and breadboard circuit" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-08 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Team Project</span>
+                  <span>2026</span>
+                </div>
+                <h3>Single-Axis Solar Tracking System</h3>
+                <p>A fully analog solar tracker that rotates the panel left and right, using LDR sensors and an LM358 comparator, without a microcontroller.</p>
+                <ul class="proj-tech">
+                  <li>LDR Sensors</li>
+                  <li>LM358</li>
+                  <li>Analog Electronics</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Solar tracker" data-gallery="media/photos/solar-tracker-1.jpg">Photo</button><button class="media-btn" type="button" data-title="Solar tracker" data-gallery="media/videos/solar-tracker-demo.mp4">Video</button><a class="media-btn" href="media/reports/solar-tracker-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/cup-stabilization-photo.jpg" alt="Linear cup stabilization rig: a glass cup with a sensor on a carriage driven by a motor and lead screw" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-09 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Team Project</span>
+                  <span>2025</span>
+                </div>
+                <h3>Linear Cup Stabilization System</h3>
+                <p>Cup stabilization using PID control, with a web dashboard for moving the carriage and watching the tilt response live.</p>
+                <ul class="proj-tech">
+                  <li>PID</li>
+                  <li>Arduino</li>
+                  <li>Stabilization</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Cup stabilization" data-gallery="media/photos/cup-stabilization-1.jpg">Photo</button><button class="media-btn" type="button" data-title="Cup stabilization" data-gallery="media/videos/cup-stabilization-demo.mp4">Video</button><button class="media-btn" type="button" data-title="Cup stabilization dashboard" data-gallery="media/photos/cup-dashboard-1.jpg">Dashboard</button></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/color-sorting-photo.jpg" alt="Close-up of the color sorting conveyor carrying a green block" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-11 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Automation</span>
+                  <span>2025</span>
+                </div>
+                <h3>Color Sorting System</h3>
+                <p>Team project for the Motor Control Systems course: detects an object’s colour (red, green or blue) and sorts it using servo motors.</p>
+                <ul class="proj-tech">
+                  <li>Arduino</li>
+                  <li>Color Sensor</li>
+                  <li>IR Sensor</li>
+                  <li>Servo</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Color sorting system" data-gallery="media/photos/color-sorting-1.jpg|media/photos/color-sorting-2.jpg|media/photos/color-sorting-3.jpg">Photos</button><button class="media-btn" type="button" data-title="Color sorting system" data-gallery="media/videos/color-sorting-run-1.mp4|media/videos/color-sorting-run-2.mp4">Videos</button><a class="media-btn" href="media/reports/color-sorting-report.pdf" target="_blank" rel="noopener">Report (PDF)</a></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/smart-bin-photo.jpg" alt="Smart trash bin prototype with its lid open, servo and ultrasonic sensor" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-12 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Automation</span>
+                  <span>2025</span>
+                </div>
+                <h3>Smart Trash Bin</h3>
+                <ul class="proj-tech">
+                  <li>Arduino</li>
+                  <li>Ultrasonic Sensor</li>
+                  <li>Servo</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Smart trash bin" data-gallery="media/photos/smart-bin-1.jpg">Photo</button><button class="media-btn" type="button" data-title="Smart trash bin" data-gallery="media/videos/smart-bin-demo.mp4">Video</button><a class="media-btn" href="media/reports/smart-bin-report.pdf" target="_blank" rel="noopener">Report</a></div>
+              </div>
+            </article>
+
+            <article class="proj-card" data-reveal>
+              <div class="proj-card__media">
+                <img src="./media/covers/automatic-door-photo.jpg" alt="Ultrasonic sensor below an LCD reading Welcome, Opening Door" loading="lazy" width="1408" height="792" />
+                <span class="proj-card__badge">PRJ-13 // Photo</span>
+              </div>
+              <div class="proj-card__body">
+                <div class="proj-card__meta">
+                  <span>Automation</span>
+                  <span>2025</span>
+                </div>
+                <h3>Automatic Door</h3>
+                <ul class="proj-tech">
+                  <li>Arduino</li>
+                  <li>Ultrasonic Sensor</li>
+                  <li>LCD Display</li>
+                  <li>Servo Motor</li>
+                  <li>Buzzer</li>
+                </ul>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Automatic door" data-gallery="media/photos/automatic-door-1.jpg">Photo</button><button class="media-btn" type="button" data-title="Automatic door" data-gallery="media/videos/automatic-door-demo.mp4">Video</button><a class="media-btn" href="media/reports/automatic-door-report.pdf" target="_blank" rel="noopener">Report</a></div>
+              </div>
+            </article>
+          </div>
+
+          <button class="proj-detail-btn proj-more-btn" type="button" aria-expanded="false" aria-controls="more-projects">Show 7 more projects</button>
         </div>
       </div>
     </section>
@@ -453,9 +664,9 @@
                 <time datetime="2026">2026 – Present</time>
                 <span>7th Semester // Final-Year Project</span>
               </div>
-              <h3>In-Pipe Inspection Robotics &amp; 6-DOF Simulation</h3>
+              <h3>Intelligent Stroboscope &amp; 6-DOF Simulation</h3>
               <p class="eng-timeline__org">UET Peshawar</p>
-              <p>Developing a semi-autonomous in-pipe gas pipeline inspection robot alongside interactive 6-DOF kinematic simulation work.</p>
+              <p>Developing a markerless multi-object intelligent stroboscope as my final-year project, alongside interactive 6-DOF kinematic simulation work.</p>
             </div>
           </li>
         </ol>
@@ -487,8 +698,8 @@
               <span class="res-item__num">R-02</span>
               <span class="res-item__state">Ongoing Final-Year Project</span>
             </div>
-            <h3>In-Pipe Gas Pipeline Inspection Architecture</h3>
-            <p>Investigating semi-autonomous locomotion and compact mechanical integration for internal inspection of gas distribution pipelines.</p>
+            <h3>Markerless Rotational Speed Measurement</h3>
+            <p>Developing a vision-based method to measure the speed of multiple rotating objects without markers, using an ESP32-S3 and synchronised strobe lighting.</p>
           </article>
 
           <article class="res-item" data-reveal>
@@ -539,6 +750,7 @@
               <h3>SDC Engineering Competition</h3>
               <p class="award-plaque__org">ASME UET Peshawar</p>
               <p>Awarded first place in the ASME Student Design Competition hosted at UET Peshawar.</p>
+              <div class="media-links"><button class="media-btn" type="button" data-title="SDC competition, ASME EFx 2026" data-gallery="media/photos/sdc-trophy.jpg|media/photos/sdc-team-1.jpg|media/photos/sdc-team-2.jpg|media/certificates/efx-certificate.jpg|media/certificates/efx-badge.jpg">Photos &amp; certificate</button></div>
             </div>
           </article>
 
@@ -551,6 +763,7 @@
               <h3>Line Following Robot, TIF25</h3>
               <p class="cert-panel__org">Lahore · Inter-university robotics competition</p>
               <p>Developed embedded control algorithms for precise line tracking. Certificate of participation.</p>
+              <div class="media-links"><button class="media-btn" type="button" data-title="TIF25" data-gallery="media/certificates/tif-certificate.jpg|media/photos/tif-team.jpg">Certificate &amp; photos</button></div>
             </article>
 
             <article class="cert-panel" data-reveal>
@@ -561,8 +774,21 @@
               <h3>Line Following Robot, YRT Competition</h3>
               <p class="cert-panel__org">UET Peshawar</p>
               <p>Designed and built an autonomous line-following robot with sensor-based navigation and real-time control logic. Certificate of participation.</p>
+              <div class="media-links"><button class="media-btn" type="button" data-title="Youth RoboTec 2025" data-gallery="media/certificates/yrt-certificate.jpg">Certificate</button></div>
             </article>
           </div>
+          <div class="cert-pair">
+            <article class="cert-panel" data-reveal style="grid-column: 1 / -1">
+              <div class="cert-panel__top">
+                <span class="cert-panel__tag">Online Certifications</span>
+              <time datetime="2024">2024</time>
+              </div>
+              <h3>Additional Courses</h3>
+              <p class="cert-panel__org">Online certification</p>
+              <p>Introduction to AI · Introduction to IoT · Introduction to Cybersecurity Awareness · Success Mindset</p>
+            </article>
+          </div>
+
         </div>
       </div>
     </section>
@@ -712,5 +938,9 @@
       </div>
     </div>
   </footer>
+  <dialog class="media-viewer" id="media-viewer" aria-labelledby="media-viewer-title">
+    <div class="media-viewer__bar"><h3 id="media-viewer-title"></h3><button class="media-btn" type="button" data-close>Close</button></div>
+    <div class="media-viewer__body"></div>
+  </dialog>
 </body>
 </html>

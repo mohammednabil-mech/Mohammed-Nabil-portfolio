@@ -1,7 +1,6 @@
 name: Deploy to GitHub Pages
 on:
-  push:
-    branches: [main]
+  # Manual only, so that pushing does not publish the site. Run it from the Actions tab when ready.
   workflow_dispatch:
 permissions:
   contents: read
