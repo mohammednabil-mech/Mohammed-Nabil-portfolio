@@ -9,7 +9,7 @@ Portfolio of a BS Mechatronics Engineering student at UET Peshawar: robotics, co
 | Markerless intelligent stroboscope (final year project, in progress) | ESP32-S3, Edge AI | Concept |
 | [Robotic arm workcell, ten self-checking tasks](https://github.com/mohammednabil-mech/cs113-workcell) | ROS 2, Gazebo, Python | [Report](public/media/reports/ros2-workcell-report.pdf), video |
 | [Robot futsal, five motion controllers compared](https://github.com/mohammednabil-mech/robot-futsal-control) (with Abdul Haleem) | MATLAB, Simulink, fuzzy control, PID | [Report](public/media/reports/robot-futsal-report.pdf), [code](code/robot_futsal) |
-| [6-DOF robotic arm simulator](https://github.com/mohammednabil-mech/6DOF-Robotic-Arm) | TypeScript, Three.js | Report, screenshots |
+| [6-DOF robotic arm simulator](https://github.com/mohammednabil-mech/6DOF-Robotic-Arm) | TypeScript, Three.js | [Report](public/media/reports/arm-simulator-report.pdf), video, screenshots |
 
 The site also covers a line-following delivery robot, waste sorting, smart home, solar tracking, cup stabilisation, colour sorting, smart bin and automatic door projects.
 
